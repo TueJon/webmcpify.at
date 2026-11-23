@@ -72,7 +72,7 @@
     <ol>
       <li><b>Manifest proof:</b> the route map, policy fingerprint, approvals, examples and expected UI deltas are persisted in the target repository.</li>
       <li><b>Chrome proof:</b> a dedicated headed profile enumerates and executes each tool against the recorded secure verification origin.</li>
-      <li><b>Client proof:</b> the exact client/account shows its supported tools. In ChatGPT this surface is called <b>Site tools</b>; official documentation checked 2026-11-09 describes JavaScript registration, HTML forms and secure same-origin or cross-origin iframes. Account/workspace policy and provider-origin permissions still apply.</li>
+      <li><b>Client proof:</b> the exact client/account shows its supported tools. In ChatGPT this surface is called <b>Site tools</b>; official documentation checked 2026-11-23 describes JavaScript registration, HTML forms and discovery from the top-level page and same-origin or cross-origin iframes. Each frame needs a secure context. Account/workspace policy and provider-origin permissions still apply. The built-in browser binds each call to the page that provided the tool and to its specific registration.</li>
     </ol>
 
     <h2 id="maintenance">Maintain evidence after the first integration</h2>
