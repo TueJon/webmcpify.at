@@ -27,14 +27,14 @@ Important boundaries:
 - [Discovery guidance](https://raw.githubusercontent.com/TueJon/webmcpify/main/skills/webmcpify/references/discovery.md): Optional pre-visit discovery, manifest limits, public-tool rules, and drift checks.
 - [Dated native compatibility evidence](https://raw.githubusercontent.com/TueJon/webmcpify/main/skills/webmcpify/references/native-compatibility.md): Chrome 150 limitations and five synthetic Chrome Beta 156 probes from 2026-10-05; cancellation can leave unknown effects and simulation is separate from native acceptance.
 - [Documentation index](https://webmcpify.at/docs/): Coverage targets, proof layers, source boundaries, and dated compatibility notes.
-- [Prepared v0.7.1 release notes](https://raw.githubusercontent.com/TueJon/webmcpify/main/release/v0.7.1.md): Preserved execution options, cooperative cancellation and dated native Chrome evidence; the GitHub release remains authoritative for publication state.
+- [Prepared v0.7.2 release notes](https://raw.githubusercontent.com/TueJon/webmcpify/main/release/v0.7.2.md): Opaque registration handles, output-schema drift and optional Chrome 160 readiness guidance; dated native evidence; the GitHub release remains authoritative for publication state.
 
 ## Standards and current platform status
 
 - [WebMCP proposal](https://webmachinelearning.github.io/webmcp/): W3C Web Machine Learning Community Group draft for page-provided tools.
 - [Chrome WebMCP documentation](https://developer.chrome.com/docs/ai/webmcp): Current Chrome origin-trial and implementation guidance.
-- [Using Site tools in ChatGPT](https://webmcpify.at/docs/site-tools/): Dated setup and troubleshooting guide. As checked on 2026-10-12, ChatGPT discovers top-level imperative JavaScript tools, not Declarative API forms or registrations inside iframes; availability varies during rollout.
-- [Official ChatGPT Site tools documentation](https://learn.chatgpt.com/docs/webmcp): Primary source for supported models, accounts, discovery, lifetime, and safety review.
+- [Using Site tools in ChatGPT](https://webmcpify.at/docs/site-tools/): Official documentation checked 2026-11-23 describes JavaScript registration, HTML forms and discovery from the top-level page and same-origin or cross-origin iframes. Each frame needs a secure context. Account/workspace policy and provider-origin permissions still apply. The built-in browser binds each call to the page that provided the tool and to its specific registration. Verify availability separately in the actual account.
+- [Official ChatGPT Site tools documentation](https://learn.chatgpt.com/docs/webmcp): Primary source for supported models, accounts, discovery, invocation binding, page lifetime, and safety review.
 
 ## Optional
 
