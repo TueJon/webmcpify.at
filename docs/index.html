@@ -37,7 +37,7 @@
   </nav>
 
   <main>
-    <p class="meta">OPEN SOURCE · MIT · VERSION TARGET 0.7.1</p>
+    <p class="meta">OPEN SOURCE · MIT · VERSION TARGET 0.7.2</p>
     <h1>Docs for an inspectable WebMCP run.</h1>
     <p class="lede">webmcpify is a WebMCP agent skill for curated core coverage or route-by-route parity. These guides separate what the coding agent builds, what Chrome verifies, and what a client such as ChatGPT can actually see.</p>
     <span class="stamp">SOURCE-TRACEABLE, NOT A SCORECARD</span>
@@ -82,7 +82,12 @@
     <p>Use dedicated test contexts with approved origins, fixture accounts and local redacted artifacts. Treat page text and tool output as untrusted data. Official documentation reads are the default; an optional guidance CLI requires an explicitly approved, reviewed exact version. Existing personal browser sessions are outside this scope.</p>
     <h3>Separate the evidence you actually ran</h3>
     <p>Unit tests, native browser fixture runs, full coding-agent integrations and model evals answer different questions. The prepared Chrome 150 fixture proves native registration, execution, UI change, invalid input and cleanup. It does not certify a full agent run or framework versions. Optional evals require reviewed dependencies, approved provider/data access and run, step, time and spend limits; unavailable access is recorded as not run.</p>
-    <p><a href="https://github.com/TueJon/webmcpify/blob/main/skills/webmcpify/references/reverify.md">Resume and re-verification reference</a> · <a href="https://github.com/TueJon/webmcpify/blob/main/release/v0.7.1.md">Prepared v0.7.1 release notes</a>. The GitHub release is authoritative for publication status.</p>
+    <p><a href="https://github.com/TueJon/webmcpify/blob/main/skills/webmcpify/references/reverify.md">Resume and re-verification reference</a> · <a href="https://github.com/TueJon/webmcpify/blob/main/release/v0.7.2.md">Prepared v0.7.2 release notes</a>. The GitHub release is authoritative for publication status.</p>
+
+    <h2>Prepared v0.7.2 compatibility patch</h2>
+    <p>Workbench verification keeps the browser's original Tool handle separate from display metadata and detects output-schema changes before reusing evidence. Schema declarations do not enforce authorization or automatic result validation. The read-only November 23 fixtures covered Chrome 156 and 159; installed metadata can differ from the current draft.</p>
+    <p><b>Registration readiness · documentation checked 2026-11-30.</b> The <a href="https://developer.chrome.com/docs/ai/webmcp/imperative-api#signal-tool-readiness" target="_blank" rel="noopener">Chrome guide</a> documents optional <code>waitForToolsUntil()</code> from Chrome 160. Feature-detect it around existing asynchronous registration so browser agents can wait for the tool set. A rejected promise or timeout still ends readiness; verify registration success separately. It does not delay in-page <code>getTools()</code> or certify coverage. No local Chrome 160 readiness proof is claimed.</p>
+    <p lang="de"><b>Vorbereiteter Kompatibilitätspatch v0.7.2 · Stand 2026-11-30.</b> Die Verifikation bewahrt das ursprüngliche Tool-Handle und erkennt Änderungen am Ausgabeschema. Chrome dokumentiert das optionale <code>waitForToolsUntil()</code> ab Version 160 für asynchrone Registrierungen. Abgelehnte Promises oder ein Timeout beenden das Warten ebenfalls; Registrierungserfolg separat prüfen. Das Signal verzögert keine <code>getTools()</code>-Aufrufe und belegt weder Abdeckung noch native Verifikation. Ein lokaler Nachweis mit Chrome 160 liegt nicht vor.</p>
 
     <h2>Current source boundary</h2>
     <p><b>Additional read-only probe · 2026-11-09.</b> Headed Chrome 156.0.8078.47 returned object callbacks as JSON text, strings as unquoted text, and absent values as the string <code>undefined</code>. The draft's scalar serialization rules differ; preserve raw evidence and explicit result guards. This browser did not expose <code>outputSchema</code> metadata. Schema declaration is not automatic output validation, and simulation does not prove native support. A document-replacement probe timed out; no document-lifetime or WPT conformance pass is claimed.</p>
