@@ -27,7 +27,8 @@ Important boundaries:
 - [Discovery guidance](https://raw.githubusercontent.com/TueJon/webmcpify/main/skills/webmcpify/references/discovery.md): Optional pre-visit discovery, manifest limits, public-tool rules, and drift checks.
 - [Dated native compatibility evidence](https://raw.githubusercontent.com/TueJon/webmcpify/main/skills/webmcpify/references/native-compatibility.md): Chrome 150 limitations and five synthetic Chrome Beta 156 probes from 2026-10-05; cancellation can leave unknown effects and simulation is separate from native acceptance.
 - [Documentation index](https://webmcpify.at/docs/): Coverage targets, proof layers, source boundaries, and dated compatibility notes.
-- [Prepared v0.7.2 release notes](https://raw.githubusercontent.com/TueJon/webmcpify/main/release/v0.7.2.md): Opaque registration handles, output-schema drift and optional Chrome 160 readiness guidance; dated native evidence; the GitHub release remains authoritative for publication state.
+- [GitHub release v0.7.2](https://github.com/TueJon/webmcpify/releases/tag/v0.7.2): Published November 30, 2026.
+- [v0.7.2 release notes in Markdown](https://raw.githubusercontent.com/TueJon/webmcpify/v0.7.2/release/v0.7.2.md): Opaque registration handles, output-schema drift, dated native Chrome 156 and 159 evidence, and optional Chrome 160 readiness guidance. The [Community Group draft](https://github.com/webmachinelearning/webmcp/pull/400) tracks each readiness call separately until its promise settles or its own timeout expires.
 
 ## Standards and current platform status
 
