@@ -77,9 +77,15 @@ test('llms.txt gives agents a direct, specification-shaped path to the skill', (
   assert.match(summary, /## Start here\n\n- \[[^\]]+\]\(https:\/\//);
 });
 
-test('release and community copy names the coordinated version target and public contribution', () => {
+test('release and community copy links to the published version and public contribution', () => {
   const docs = read('docs/index.html');
-  assert.match(docs, /VERSION TARGET 0\.7\.2/);
+  const summary = read('llms.txt');
+  const release = 'https://github.com/TueJon/webmcpify/releases/tag/v0.7.2';
+  assert.match(docs, /RELEASE v0\.7\.2/);
+  assert.ok(docs.includes(`href="${release}">GitHub release v0.7.2`));
+  assert.ok(docs.includes(`href="${release}">GitHub-Release v0.7.2`));
+  assert.ok(summary.includes(`[GitHub release v0.7.2](${release})`));
+  assert.ok(summary.includes('https://raw.githubusercontent.com/TueJon/webmcpify/v0.7.2/release/v0.7.2.md'));
   assert.match(docs, /side-effect-free tool before invoking any real tool, then executes each real tool exactly once/);
   assert.match(docs, /github\.com\/arnabwithab/);
   assert.match(docs, /TueJon\/webmcpify\/pull\/13/);
