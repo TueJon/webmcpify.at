@@ -83,9 +83,10 @@ npx playwright test .webmcpify/webmcp.spec.ts</code></pre>
     <p>The first page probe is:</p>
     <pre><code>({
   secure: window.isSecureContext,
-  modelContext: typeof document.modelContext
+  toolManager: typeof window.toolManager?.registerTool,
+  modelContext: typeof document.modelContext?.getTools
 })</code></pre>
-    <p>A green Chrome harness proves registration and execution for the tools that harness exercises in that Chrome environment. It does not prove that a particular ChatGPT account exposes the same subset as Site tools; test that client separately.</p>
+    <p>Chrome origin-trial builds use <code>document.modelContext</code> for registration. The experimental December draft registers through <code>window.toolManager</code> and executes the original tool handle. Check your account’s <b>Available site tools</b> list separately for ChatGPT or Codex in the built-in browser.</p>
 
     <h2>FAQ</h2>
     <div class="faq">
@@ -113,8 +114,8 @@ npx playwright test .webmcpify/webmcp.spec.ts</code></pre>
 
     <h2>Sources and date boundary</h2>
     <ul>
-      <li><a href="https://learn.chatgpt.com/docs/webmcp" target="_blank" rel="noopener">OpenAI: Site tools</a>, checked 2026-11-23 for account/workspace policy, form/frame discovery, controls, invocation binding, page lifetime and safety review. The review covers published documentation. Verify availability and behavior in the specific ChatGPT account separately.</li>
-      <li><a href="https://webmachinelearning.github.io/webmcp/" target="_blank" rel="noopener">WebMCP draft</a>, dated 2026-11-19, for the secure-context Document API.</li>
+      <li><a href="https://learn.chatgpt.com/docs/webmcp" target="_blank" rel="noopener">OpenAI: Site tools</a>, checked 2026-12-21 for model access, account/workspace policy, form/frame discovery, controls, invocation binding, page lifetime and safety review. The review covers published documentation. Verify availability and behavior in the specific ChatGPT account separately.</li>
+      <li><a href="https://webmachinelearning.github.io/webmcp/" target="_blank" rel="noopener">WebMCP draft</a>, dated 2026-12-18, for ToolManager registration and handle execution.</li>
       <li><a href="https://developer.chrome.com/docs/ai/webmcp" target="_blank" rel="noopener">Chrome WebMCP documentation</a> for origin-trial and local verification behavior.</li>
     </ul>
     <p>The official guide permits omitting <code>exposedTo</code> for agent discovery. This is distinct from in-page cross-origin discovery, which still requires embedder delegation, provider exposure and consumer opt-in. Re-check the primary sources before publishing availability claims.</p>

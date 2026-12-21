@@ -2,7 +2,7 @@
 
 Landing page for [webmcpify](https://github.com/TueJon/webmcpify) — an agent skill that
 makes existing web apps agent-ready via [WebMCP](https://webmachinelearning.github.io/webmcp/)
-(`document.modelContext`), with a human approval gate and real-browser verification of
+with a human approval gate and real-browser verification of
 every exposed tool.
 
 This repository contains the static site. It uses plain HTML, CSS and JavaScript,
@@ -50,7 +50,8 @@ node --test 'tests/*.test.mjs'
 The site is itself agent-ready, in the three layers a WebMCP integration can have:
 
 - **Imperative** — tool contracts in `webmcp/tools.js` are registered through
-  `document.modelContext` by `webmcp/site-tools.js`.
+  the vendored runtime by `webmcp/site-tools.js`. The runtime detects experimental
+  `window.toolManager` and the Chrome origin-trial registration surface.
 - **Declarative** — the install form exposes an equivalent tool through HTML
   attributes and keeps the same workflow available without scripting.
 - **Pre-visit discovery** — [`.well-known/webmcp.json`](.well-known/webmcp.json)
