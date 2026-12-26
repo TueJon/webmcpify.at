@@ -15,7 +15,7 @@ export function consent(t) {
   return `<div class="consent" id="consent" role="region" aria-label="${t('Cookie consent', 'Cookie-Einwilligung')}" hidden>
   <div class="wrap consent-inner">
     <p class="consent-text">${t(
-    `May we measure how this site is used? <b>Statistics</b> uses Google Analytics 4 and its cookies. <b>Marketing</b> also shares usage signals with our Google Ads account. Without your consent nothing is loaded. You can change your choice at any time under “Cookie settings” at the bottom of every page. Controller: TWB-Digital OG. <a href="/privacy.html">Privacy policy</a>`,
+    `May we measure how this site is used? <b>Statistics</b> uses Google Analytics 4 and its cookies. <b>Marketing</b> also shares usage signals with our Google Ads account. Without your consent nothing is loaded. You can change your choice at any time under “Cookie settings” at the bottom of every page. Controller: TWB-Digital OG. <a href="/privacy.html?lang=en">Privacy policy</a>`,
     `Dürfen wir messen, wie diese Seite genutzt wird? <b>Statistik</b> verwendet Google Analytics 4 und dessen Cookies. <b>Marketing</b> gibt zusätzlich Nutzungssignale an unser Google-Ads-Konto weiter. Ohne Einwilligung wird nichts geladen. Die Wahl lässt sich jederzeit unten auf jeder Seite unter „Cookie-Einstellungen“ ändern. Verantwortlich: TWB-Digital OG. <a href="/privacy.html?lang=de">Datenschutzerklärung</a>`)}</p>
     <div>
       <fieldset class="consent-cats">
@@ -33,12 +33,18 @@ export function consent(t) {
 </div>`;
 }
 
+/** Stacked tables lose their meaning for screen readers on phones unless the roles are written out. */
+const tables = (html) => html
+  .replaceAll('<table', '<table role="table"').replaceAll('<thead>', '<thead role="rowgroup">').replaceAll('<tbody>', '<tbody role="rowgroup">')
+  .replaceAll('<tr>', '<tr role="row">').replaceAll('<td', '<td role="cell"')
+  .replaceAll('<th scope="col"', '<th role="columnheader" scope="col"').replaceAll('<th scope="row"', '<th role="rowheader" scope="row"');
+
 /** page: { path, title, description, body, data?, modified } */
 export function layout(lang, page) {
   const t = pick(lang);
   const url = SITE + at(lang, page.path);
   const current = (path) => (page.path === path ? ' aria-current="page"' : '');
-  const legal = lang === 'de' ? '?lang=de' : '';
+  const legal = `?lang=${lang}`;
   return `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -74,6 +80,7 @@ ${(page.data ?? []).map((data) => `<script type="application/ld+json">${JSON.str
 </head>
 <body>
 <a class="skip" href="#content">${t('Skip to content', 'Zum Inhalt')}</a>
+${consent(t)}
 <header class="site"><div class="wrap">
   <a class="brand" href="${at(lang, '/')}">webmcpify</a>
   <nav aria-label="${t('Main', 'Hauptnavigation')}">
@@ -84,7 +91,7 @@ ${(page.data ?? []).map((data) => `<script type="application/ld+json">${JSON.str
   </nav>
 </div></header>
 <main id="content">
-${page.body(t, lang)}
+${tables(page.body(t, lang))}
 </main>
 <footer><div class="wrap">
   <a href="${at(lang, '/webmcp-agent-skill/')}">${t('Guide', 'Anleitung')}</a>
@@ -94,8 +101,7 @@ ${page.body(t, lang)}
   <a href="/privacy.html${legal}">${t('Privacy', 'Datenschutz')}</a>
   <button type="button" class="foot-btn" data-consent-open hidden>${t('Cookie settings', 'Cookie-Einstellungen')}</button>
 </div></footer>
-${consent(t)}
-<p class="sr-only" role="status" id="status"></p>
+<p class="sr-only" role="status" id="announcement"></p>
 <script type="module" src="/site.js?v=${VERSION}"></script>
 <script type="module" src="/consent.js"></script>
 <script type="module" src="/webmcp/site-tools.js?v=${VERSION}"></script>

@@ -33,8 +33,8 @@ export default {
       "source": "https://github.com/WebKit/standards-positions/issues/670"
     },
     {
-      "name": "ChatGPT",
-      "status": "The desktop app calls tools in its built-in browser and names them Site tools.",
+      "name": "ChatGPT, Codex",
+      "status": "ChatGPT and Codex call tools in the built-in browser of the desktop app, with a supported model.",
       "source": "https://learn.chatgpt.com/docs/webmcp"
     },
     {

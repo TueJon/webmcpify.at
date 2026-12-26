@@ -162,6 +162,13 @@ export function installAnalytics(options = {}) {
   let tagLoaded = false;
   // gtag.js takes the queue over on execution (it replaces dataLayer.push).
   // Until then every queued command is still ours to rewrite.
+  // The URL as it was on arrival, before the address bar was cleaned.
+  const arrival = loc.href;
+  /** After a consent change: later events must not carry a click ID that is no longer allowed.
+   *  Without `update`, gtag ignores a second config (seen in its requests, 2026-12-26). */
+  const limitLocation = (next) => gtag('config', measurementId, {
+    ...analyticsConfig(sentPageLocation(arrival, next)), send_page_view: false, update: true,
+  });
   const queuePending = () => !tagLoaded && dataLayer.push === initialPush;
   /**
    * Applies a consent change that arrives while gtag.js is still downloading
@@ -218,6 +225,6 @@ export function installAnalytics(options = {}) {
     }
   }, { capture: true });
 
-  win.__webmcpifyAnalytics = Object.freeze({ measurementId, track, reviseQueued });
+  win.__webmcpifyAnalytics = Object.freeze({ measurementId, track, reviseQueued, limitLocation });
   return win.__webmcpifyAnalytics;
 }

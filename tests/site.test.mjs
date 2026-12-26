@@ -67,6 +67,13 @@ test('every internal link, script, style and image exists, anchors too', () => {
   }
 });
 
+test('no ID is used twice', () => {
+  for (const page of HTML) {
+    const ids = [...read(page).matchAll(/\sid="([^"]+)"/g)].map(([, id]) => id);
+    assert.deepEqual(ids.filter((id, index) => ids.indexOf(id) !== index), [], page);
+  }
+});
+
 test('the old overview forwards to the guide', () => {
   assert.match(read(MOVED), /url=\/webmcp-agent-skill\/"/);
 });

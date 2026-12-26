@@ -42,6 +42,14 @@ const body = (t, lang) => `<div class="text">
   'webmcpify teaches your coding agent, such as Claude Code or Codex, to add WebMCP to a web app you already have. This page shows how to install it, what it asks you and what it leaves in your code.',
   'webmcpify bringt deinem Coding-Agenten, zum Beispiel Claude Code oder Codex, bei, WebMCP in eine bestehende Web-App einzubauen. Hier steht, wie du es installierst, was es dich fragt und was danach in deinem Code steht.')}</p>
 
+<h2 id="claude-codex">${t('Do Claude and Codex support WebMCP?', 'Können Claude und Codex WebMCP?')}</h2>
+<p>${t(
+  'There are two sides. <b>Building tools:</b> Claude Code and Codex can, that is what this skill is for. <b>Calling tools</b> on a page is up to the browser or agent the visitor uses.',
+  'Es gibt zwei Seiten. <b>Tools bauen:</b> Das können Claude Code und Codex, dafür ist dieser Skill da. <b>Tools aufrufen</b> ist Sache des Browsers oder Agenten, den der Besucher verwendet.')}</p>
+<p>${t(
+  `<b>Codex</b> can call them in the built-in browser of the ChatGPT desktop app, <a href="/docs/site-tools/">according to OpenAI</a>. <b>Claude</b> was not on the ${outside(LINKS.clients, 'list kept by the WebMCP group')} on ${DATE.en}. The list also names Opera AI, and Brave for January 2027.`,
+  `<b>Codex</b> kann sie im eingebauten Browser der ChatGPT-Desktop-App aufrufen, <a href="/de/docs/site-tools/">sagt OpenAI</a>. <b>Claude</b> stand am ${DATE.de} nicht auf der ${outside(LINKS.clients, 'Liste der WebMCP-Gruppe')}. Dort stehen auch Opera AI und, für Jänner 2027, Brave.`)}</p>
+
 <h2 id="install">${t('Install', 'Installieren')}</h2>
 <p>${t('For Claude Code, Codex, Cursor, opencode, GitHub Copilot and other agents that load skills:', 'Für Claude Code, Codex, Cursor, opencode, GitHub Copilot und andere Agenten, die Skills laden:')}</p>
 ${command('npx skills add TueJon/webmcpify', t)}
@@ -53,7 +61,7 @@ ${command('/plugin install webmcpify@webmcpify', t)}
   `Oder den Ordner ${github('/tree/main/skills/webmcpify', '<code>skills/webmcpify</code>')} in das Skill-Verzeichnis deines Agenten kopieren. Zum Prüfen der Tools brauchst du Node 22 und Chrome.`)}</p>
 
 <h2 id="run">${t('Run it', 'Starten')}</h2>
-<p>${t('Open your app’s repository in the coding agent and type one of these:', 'Öffne das Repository deiner App im Coding-Agenten und gib eines davon ein:')}</p>
+<p>${t('Open your app’s repository in the coding agent and type one of these. In Codex, write <code>$webmcpify</code> instead. Elsewhere “use webmcpify on this app” works too.', 'Öffne das Repository deiner App im Coding-Agenten und gib eines davon ein. In Codex schreibst du stattdessen <code>$webmcpify</code>. Sonst geht auch „verwende webmcpify für diese App“.')}</p>
 <ul>
   <li><code>/webmcpify</code> ${t('does everything and stops once to ask you.', 'macht alles und hält einmal an, um dich zu fragen.')}</li>
   <li><code>/webmcpify plan</code> ${t('only makes the proposal and changes no code.', 'macht nur den Vorschlag und ändert keinen Code.')}</li>
@@ -67,7 +75,7 @@ ${command('/plugin install webmcpify@webmcpify', t)}
   <thead><tr><th scope="col">Tool</th><th scope="col">${t('What it does', 'Was es tut')}</th><th scope="col">${t('Changes', 'Ändert')}</th></tr></thead>
   <tbody>
     <tr><th scope="row"><code>list_posts</code></th><td>${t('Returns the posts on the front page', 'Liefert die Beiträge der Startseite')}</td><td data-label="${t('Changes', 'Ändert')}">${t('nothing', 'nichts')}</td></tr>
-    <tr><th scope="row"><code>create_post</code></th><td>${t('Fills in the form, the person presses Save', 'Füllt das Formular aus, der Mensch drückt Speichern')}</td><td data-label="${t('Changes', 'Ändert')}"><b>${t('server', 'Server')}</b></td></tr>
+    <tr><th scope="row"><code>create_post</code></th><td>${t('Fills in the form, the person presses Save', 'Füllt das Formular aus, der Mensch drückt Speichern')}</td><td data-label="${t('Changes', 'Ändert')}">${t('<b>the server</b>, once the person saves', '<b>den Server</b>, sobald der Mensch speichert')}</td></tr>
   </tbody>
 </table></div>
 <p>${t(
@@ -80,8 +88,8 @@ ${code(FORM)}
 <p>${t('Everything else is registered in JavaScript and calls a function your interface already uses:', 'Alles andere wird in JavaScript angemeldet und ruft eine Funktion auf, die deine Oberfläche schon verwendet:')}</p>
 ${code(TOOL)}
 <p>${t(
-  `This is the shape of the current draft. ${github('/blob/main/skills/webmcpify/templates/webmcpify.ts', '<code>registerTools</code>')} comes from one small file that is copied into your app. It translates the tools for the Chrome versions people have today, checks the input, and does nothing where WebMCP is missing. Once the final API is everywhere, you delete the file.`,
-  `Das ist die Form des aktuellen Entwurfs. ${github('/blob/main/skills/webmcpify/templates/webmcpify.ts', '<code>registerTools</code>')} kommt aus einer kleinen Datei, die in deine App kopiert wird. Sie übersetzt die Tools für die heute verbreiteten Chrome-Versionen, prüft die Eingaben und tut nichts, wo WebMCP fehlt. Sobald es die endgültige Schnittstelle überall gibt, löschst du die Datei.`)}</p>
+  `This is the shape of the current draft. ${github('/blob/main/skills/webmcpify/templates/webmcpify.ts', '<code>registerTools</code>')} comes from one small file that is copied into your app. It translates the tools for the Chrome versions people have today, checks the input, and does nothing where WebMCP is missing. Once all browsers you care about have the final API, you can register the tools directly and delete the file. Keep the input checks then.`,
+  `Das ist die Form des aktuellen Entwurfs. ${github('/blob/main/skills/webmcpify/templates/webmcpify.ts', '<code>registerTools</code>')} kommt aus einer kleinen Datei, die in deine App kopiert wird. Sie übersetzt die Tools für die heute verbreiteten Chrome-Versionen, prüft die Eingaben und tut nichts, wo WebMCP fehlt. Sobald alle für dich wichtigen Browser die endgültige Schnittstelle haben, kannst du die Tools direkt anmelden und die Datei löschen. Die Eingabeprüfung behältst du dann selbst bei.`)}</p>
 
 <h2 id="check">${t('How the tools are checked', 'Wie die Tools geprüft werden')}</h2>
 <p>${t(
@@ -94,17 +102,13 @@ ${code(RUN)}
 
 <h2 id="visitors">${t('Getting the tools to visitors', 'Damit Besucher die Tools haben')}</h2>
 <p>${t(
-  `Until Chrome switches WebMCP on for everyone, you need a free token. Register your address for the ${outside(LINKS.trial, 'origin trial')} and send the token with your pages. For yourself it is enough to switch on <code>chrome://flags/#enable-webmcp-testing</code>.`,
-  `Bis Chrome WebMCP für alle einschaltet, brauchst du ein kostenloses Token. Melde deine Adresse beim ${outside(LINKS.trial, 'Origin Trial')} an und schick das Token mit deinen Seiten mit. Für dich selbst reicht es, <code>chrome://flags/#enable-webmcp-testing</code> einzuschalten.`)}</p>
+  `<b>To try it yourself:</b> switch on <code>chrome://flags/#enable-webmcp-testing</code>, restart Chrome and open your app on <code>localhost</code>. The DevTools list your tools under Application, WebMCP, and can run them.`,
+  `<b>Selbst ausprobieren:</b> <code>chrome://flags/#enable-webmcp-testing</code> einschalten, Chrome neu starten und deine App auf <code>localhost</code> öffnen. Die DevTools zeigen deine Tools unter Application, WebMCP, und können sie ausführen.`)}</p>
+<p>${t(
+  `<b>For visitors with Chrome:</b> until Chrome switches WebMCP on for everyone, your site needs a free token. Register its https address for the ${outside(LINKS.trial, 'origin trial')} and send the token with every page, as <code>Origin-Trial</code> header or as`,
+  `<b>Für Besucher mit Chrome:</b> Bis Chrome WebMCP für alle einschaltet, braucht deine Seite ein kostenloses Token. Melde ihre https-Adresse beim ${outside(LINKS.trial, 'Origin Trial')} an und sende das Token mit jeder Seite, als Header <code>Origin-Trial</code> oder als`)}</p>
+${code('<meta http-equiv="origin-trial" content="TOKEN">')}
 <p>${t('Which browsers and agents take part is on the <a href="/#status">start page</a>.', 'Welche Browser und Agenten mitmachen, steht auf der <a href="/de/#status">Startseite</a>.')}</p>
-
-<h2 id="claude-codex">${t('Do Claude and Codex support WebMCP?', 'Können Claude und Codex WebMCP?')}</h2>
-<p>${t(
-  'There are two sides. <b>Building tools:</b> Claude Code and Codex can, that is what this skill is for. <b>Calling tools</b> on a page is up to the browser or agent the visitor uses.',
-  'Es gibt zwei Seiten. <b>Tools bauen:</b> Das können Claude Code und Codex, dafür ist dieser Skill da. <b>Tools aufrufen</b> ist Sache des Browsers oder Agenten, den der Besucher verwendet.')}</p>
-<p>${t(
-  `The ${outside(LINKS.clients, 'list kept by the WebMCP group')} names the ChatGPT desktop app and Opera AI as callers, and Brave for January 2027. Claude was not on it on ${DATE.en}. <a href="/docs/site-tools/">Tools in ChatGPT</a>`,
-  `Die ${outside(LINKS.clients, 'Liste der WebMCP-Gruppe')} nennt als Aufrufer die ChatGPT-Desktop-App und Opera AI, Brave ab Jänner 2027. Claude stand am ${DATE.de} nicht darauf. <a href="/de/docs/site-tools/">Tools in ChatGPT</a>`)}</p>
 
 <h2 id="old">${t('Coming from version 0.7', 'Umstieg von Version 0.7')}</h2>
 <p>${t(

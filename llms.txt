@@ -20,7 +20,7 @@ Install: `npx skills add TueJon/webmcpify`. Then type `/webmcpify` in the app's 
 - [Edge](https://github.com/webmachinelearning/webmcp/blob/main/implementation-status.md): Origin trial since version 150.
 - [Firefox](https://github.com/mozilla/standards-positions/issues/1412): Not built. Mozilla supports the proposal since 16 December.
 - [Safari](https://github.com/WebKit/standards-positions/issues/670): Not built. The WebKit team opposes the proposal.
-- [ChatGPT](https://learn.chatgpt.com/docs/webmcp): The desktop app calls tools in its built-in browser and names them Site tools.
+- [ChatGPT, Codex](https://learn.chatgpt.com/docs/webmcp): ChatGPT and Codex call tools in the built-in browser of the desktop app, with a supported model.
 - [Opera](https://github.com/webmachinelearning/webmcp/blob/main/implementation-status.md): The assistant Opera AI calls tools.
 - [Brave](https://github.com/webmachinelearning/webmcp/blob/main/implementation-status.md): Announced for the assistant Leo in January 2027.
 - [Chrome's counters](https://chromestatus.com/metrics/feature/timeline/popularity/5791) of 24 December 2026: 0.96 % of page loads register a tool, 0.000005 % call one through the page's interface.

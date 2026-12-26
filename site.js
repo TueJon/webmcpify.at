@@ -11,9 +11,9 @@ for (const button of document.querySelectorAll('[data-copy]')) {
       return;
     }
     button.textContent = german ? 'Kopiert' : 'Copied';
-    document.querySelector('#status').textContent = button.textContent;
+    document.querySelector('#announcement').textContent = button.textContent;
     window.dispatchEvent(new CustomEvent('webmcpify:install-copy'));
-    setTimeout(() => { button.textContent = label; document.querySelector('#status').textContent = ''; }, 1800);
+    setTimeout(() => { button.textContent = label; document.querySelector('#announcement').textContent = ''; }, 1800);
   });
 }
 

@@ -72,6 +72,32 @@
 </style>
 </head>
 <body>
+<div class="consent" id="consent" role="region" aria-label="Cookie consent" hidden>
+  <div class="consent-inner">
+    <p class="consent-text">
+      <span lang="en">May we measure how this site is used? <b>Statistics</b> uses Google Analytics 4 and its cookies. <b>Marketing</b> also shares usage signals with our Google Ads account. Without your consent nothing is loaded. You can change your choice at any time under “Cookie settings” at the bottom of every page. Controller: TWB-Digital OG. <a href="/privacy.html?lang=en">Privacy policy</a></span>
+      <span lang="de">Dürfen wir messen, wie diese Seite genutzt wird? <b>Statistik</b> verwendet Google Analytics 4 und dessen Cookies. <b>Marketing</b> gibt zusätzlich Nutzungssignale an unser Google-Ads-Konto weiter. Ohne Einwilligung wird nichts geladen. Die Wahl lässt sich jederzeit unten auf jeder Seite unter „Cookie-Einstellungen“ ändern. Verantwortlich: TWB-Digital OG. <a href="/privacy.html?lang=de">Datenschutzerklärung</a></span>
+    </p>
+    <div class="consent-controls">
+      <fieldset class="consent-cats">
+        <legend class="sr-only"><span lang="en">Consent categories</span><span lang="de">Einwilligungskategorien</span></legend>
+        <label class="consent-cat">
+          <input type="checkbox" data-consent-cat="statistics">
+          <span lang="en">Statistics</span><span lang="de">Statistik</span>
+        </label>
+        <label class="consent-cat">
+          <input type="checkbox" data-consent-cat="marketing" disabled>
+          <span lang="en">Marketing (needs Statistics)</span><span lang="de">Marketing (braucht Statistik)</span>
+        </label>
+      </fieldset>
+      <div class="consent-actions">
+        <button type="button" class="btn" data-consent-decline><span lang="en">Reject all</span><span lang="de">Alle ablehnen</span></button>
+        <button type="button" class="btn" data-consent-save><span lang="en">Save choice</span><span lang="de">Auswahl speichern</span></button>
+        <button type="button" class="btn" data-consent-accept><span lang="en">Allow all</span><span lang="de">Alle erlauben</span></button>
+      </div>
+    </div>
+  </div>
+</div>
 <div class="wrap">
   <div class="top">
     <a class="back" href="/">← webmcpify.at</a>
@@ -127,38 +153,14 @@
   <p><button type="button" class="foot-btn" data-consent-open hidden><span lang="en">Cookie settings</span><span lang="de">Cookie-Einstellungen</span></button></p>
 </div>
 
-<div class="consent" id="consent" role="region" aria-label="Cookie consent" hidden>
-  <div class="consent-inner">
-    <p class="consent-text">
-      <span lang="en">May we measure how this site is used? <b>Statistics</b> uses Google Analytics 4 and its cookies. <b>Marketing</b> also shares usage signals with our Google Ads account. Without your consent nothing is loaded. You can change your choice at any time under “Cookie settings” at the bottom of every page. Controller: TWB-Digital OG. <a href="/privacy.html">Privacy policy</a></span>
-      <span lang="de">Dürfen wir messen, wie diese Seite genutzt wird? <b>Statistik</b> verwendet Google Analytics 4 und dessen Cookies. <b>Marketing</b> gibt zusätzlich Nutzungssignale an unser Google-Ads-Konto weiter. Ohne Einwilligung wird nichts geladen. Die Wahl lässt sich jederzeit unten auf jeder Seite unter „Cookie-Einstellungen“ ändern. Verantwortlich: TWB-Digital OG. <a href="/privacy.html?lang=de">Datenschutzerklärung</a></span>
-    </p>
-    <div class="consent-controls">
-      <fieldset class="consent-cats">
-        <legend class="sr-only"><span lang="en">Consent categories</span><span lang="de">Einwilligungskategorien</span></legend>
-        <label class="consent-cat">
-          <input type="checkbox" data-consent-cat="statistics">
-          <span lang="en">Statistics</span><span lang="de">Statistik</span>
-        </label>
-        <label class="consent-cat">
-          <input type="checkbox" data-consent-cat="marketing" disabled>
-          <span lang="en">Marketing (needs Statistics)</span><span lang="de">Marketing (braucht Statistik)</span>
-        </label>
-      </fieldset>
-      <div class="consent-actions">
-        <button type="button" class="btn" data-consent-decline><span lang="en">Reject all</span><span lang="de">Alle ablehnen</span></button>
-        <button type="button" class="btn" data-consent-save><span lang="en">Save choice</span><span lang="de">Auswahl speichern</span></button>
-        <button type="button" class="btn" data-consent-accept><span lang="en">Allow all</span><span lang="de">Alle erlauben</span></button>
-      </div>
-    </div>
-  </div>
-</div>
 <script>
   // Persistence only on explicit request (toggle click), never on the
   // automatic first-load detection (§165(3) TKG strictly-necessary storage).
   const setLang = (l) => {
     document.documentElement.dataset.lang = l;
     document.documentElement.lang = l;
+    document.querySelector(".back").href = l === "de" ? "/de/" : "/";
+    document.querySelectorAll('a[href^="/privacy.html"], a[href^="/imprint.html"]').forEach(a => { a.href = a.pathname + "?lang=" + l; });
     document.querySelectorAll("[data-set-lang]").forEach(b =>
       b.setAttribute("aria-pressed", String(b.dataset.setLang === l)));
     document.querySelectorAll(".lang-toggle").forEach(g =>

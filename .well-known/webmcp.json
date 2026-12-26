@@ -49,7 +49,7 @@
               "npx",
               "plugin"
             ],
-            "description": "npx for any coding agent, plugin for Claude Code only"
+            "description": "npx for all agents that load skills, plugin for Claude Code only"
           }
         },
         "required": [

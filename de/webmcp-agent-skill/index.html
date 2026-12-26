@@ -33,6 +33,23 @@
 </head>
 <body>
 <a class="skip" href="#content">Zum Inhalt</a>
+<div class="consent" id="consent" role="region" aria-label="Cookie-Einwilligung" hidden>
+  <div class="wrap consent-inner">
+    <p class="consent-text">Dürfen wir messen, wie diese Seite genutzt wird? <b>Statistik</b> verwendet Google Analytics 4 und dessen Cookies. <b>Marketing</b> gibt zusätzlich Nutzungssignale an unser Google-Ads-Konto weiter. Ohne Einwilligung wird nichts geladen. Die Wahl lässt sich jederzeit unten auf jeder Seite unter „Cookie-Einstellungen“ ändern. Verantwortlich: TWB-Digital OG. <a href="/privacy.html?lang=de">Datenschutzerklärung</a></p>
+    <div>
+      <fieldset class="consent-cats">
+        <legend class="sr-only">Einwilligungskategorien</legend>
+        <label class="consent-cat"><input type="checkbox" data-consent-cat="statistics"> Statistik</label>
+        <label class="consent-cat"><input type="checkbox" data-consent-cat="marketing" disabled> Marketing (braucht Statistik)</label>
+      </fieldset>
+      <div class="consent-actions">
+        <button type="button" class="btn" data-consent-decline>Alle ablehnen</button>
+        <button type="button" class="btn" data-consent-save>Auswahl speichern</button>
+        <button type="button" class="btn" data-consent-accept>Alle erlauben</button>
+      </div>
+    </div>
+  </div>
+</div>
 <header class="site"><div class="wrap">
   <a class="brand" href="/de/">webmcpify</a>
   <nav aria-label="Hauptnavigation">
@@ -47,6 +64,10 @@
 <h1>Der WebMCP-Agent-Skill: eine Anleitung</h1>
 <p class="lead">webmcpify bringt deinem Coding-Agenten, zum Beispiel Claude Code oder Codex, bei, WebMCP in eine bestehende Web-App einzubauen. Hier steht, wie du es installierst, was es dich fragt und was danach in deinem Code steht.</p>
 
+<h2 id="claude-codex">Können Claude und Codex WebMCP?</h2>
+<p>Es gibt zwei Seiten. <b>Tools bauen:</b> Das können Claude Code und Codex, dafür ist dieser Skill da. <b>Tools aufrufen</b> ist Sache des Browsers oder Agenten, den der Besucher verwendet.</p>
+<p><b>Codex</b> kann sie im eingebauten Browser der ChatGPT-Desktop-App aufrufen, <a href="/de/docs/site-tools/">sagt OpenAI</a>. <b>Claude</b> stand am 26. Dezember 2026 nicht auf der <a href="https://github.com/webmachinelearning/webmcp/blob/main/implementation-status.md" rel="noopener">Liste der WebMCP-Gruppe</a>. Dort stehen auch Opera AI und, für Jänner 2027, Brave.</p>
+
 <h2 id="install">Installieren</h2>
 <p>Für Claude Code, Codex, Cursor, opencode, GitHub Copilot und andere Agenten, die Skills laden:</p>
 <div class="cmd"><pre><code>npx skills add TueJon/webmcpify</code></pre><button class="btn" type="button" data-copy="npx skills add TueJon/webmcpify">Kopieren</button></div>
@@ -56,7 +77,7 @@
 <p>Oder den Ordner <a href="https://github.com/TueJon/webmcpify/tree/main/skills/webmcpify" data-measure="github-outbound" rel="noopener"><code>skills/webmcpify</code></a> in das Skill-Verzeichnis deines Agenten kopieren. Zum Prüfen der Tools brauchst du Node 22 und Chrome.</p>
 
 <h2 id="run">Starten</h2>
-<p>Öffne das Repository deiner App im Coding-Agenten und gib eines davon ein:</p>
+<p>Öffne das Repository deiner App im Coding-Agenten und gib eines davon ein. In Codex schreibst du stattdessen <code>$webmcpify</code>. Sonst geht auch „verwende webmcpify für diese App“.</p>
 <ul>
   <li><code>/webmcpify</code> macht alles und hält einmal an, um dich zu fragen.</li>
   <li><code>/webmcpify plan</code> macht nur den Vorschlag und ändert keinen Code.</li>
@@ -66,11 +87,11 @@
 
 <h2 id="approve">Was du freigibst</h2>
 <p>Der Agent zeigt dir eine Tabelle wie diese und sagt, was er weggelassen hat:</p>
-<div class="scroll"><table class="stack">
-  <thead><tr><th scope="col">Tool</th><th scope="col">Was es tut</th><th scope="col">Ändert</th></tr></thead>
-  <tbody>
-    <tr><th scope="row"><code>list_posts</code></th><td>Liefert die Beiträge der Startseite</td><td data-label="Ändert">nichts</td></tr>
-    <tr><th scope="row"><code>create_post</code></th><td>Füllt das Formular aus, der Mensch drückt Speichern</td><td data-label="Ändert"><b>Server</b></td></tr>
+<div class="scroll"><table role="table" class="stack">
+  <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Tool</th><th role="columnheader" scope="col">Was es tut</th><th role="columnheader" scope="col">Ändert</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th role="rowheader" scope="row"><code>list_posts</code></th><td role="cell">Liefert die Beiträge der Startseite</td><td role="cell" data-label="Ändert">nichts</td></tr>
+    <tr role="row"><th role="rowheader" scope="row"><code>create_post</code></th><td role="cell">Füllt das Formular aus, der Mensch drückt Speichern</td><td role="cell" data-label="Ändert"><b>den Server</b>, sobald der Mensch speichert</td></tr>
   </tbody>
 </table></div>
 <p>Tools, die Daten am Server ändern, gibst du einzeln frei. Die Tabelle bleibt als <code>WEBMCP.md</code> in deinem Repository, mit deinen Freigaben und mit Datum und Chrome-Version der letzten Prüfung.</p>
@@ -102,7 +123,7 @@
     return { count: orders.length, orders: orders.slice(0, 10) };
   },
 }]);</code></pre>
-<p>Das ist die Form des aktuellen Entwurfs. <a href="https://github.com/TueJon/webmcpify/blob/main/skills/webmcpify/templates/webmcpify.ts" data-measure="github-outbound" rel="noopener"><code>registerTools</code></a> kommt aus einer kleinen Datei, die in deine App kopiert wird. Sie übersetzt die Tools für die heute verbreiteten Chrome-Versionen, prüft die Eingaben und tut nichts, wo WebMCP fehlt. Sobald es die endgültige Schnittstelle überall gibt, löschst du die Datei.</p>
+<p>Das ist die Form des aktuellen Entwurfs. <a href="https://github.com/TueJon/webmcpify/blob/main/skills/webmcpify/templates/webmcpify.ts" data-measure="github-outbound" rel="noopener"><code>registerTools</code></a> kommt aus einer kleinen Datei, die in deine App kopiert wird. Sie übersetzt die Tools für die heute verbreiteten Chrome-Versionen, prüft die Eingaben und tut nichts, wo WebMCP fehlt. Sobald alle für dich wichtigen Browser die endgültige Schnittstelle haben, kannst du die Tools direkt anmelden und die Datei löschen. Die Eingabeprüfung behältst du dann selbst bei.</p>
 
 <h2 id="check">Wie die Tools geprüft werden</h2>
 <p>Der Coding-Agent schreibt eine kleine Datei mit Prüfungen. Ein Skript, das beim Skill dabei ist, öffnet deine App in Chrome, ruft jedes Tool so auf wie ein KI-Agent und sieht danach auf der Seite nach. Es probiert auch einen Aufruf, den das Tool ablehnen muss.</p>
@@ -115,12 +136,10 @@
 <p>Die Prüfungen laufen mit der Testphase und mit der kommenden Schnittstelle. <a href="https://github.com/TueJon/webmcpify/blob/main/skills/webmcpify/references/checking.md" data-measure="github-outbound" rel="noopener">So schreibt man Prüfungen</a> (Englisch)</p>
 
 <h2 id="visitors">Damit Besucher die Tools haben</h2>
-<p>Bis Chrome WebMCP für alle einschaltet, brauchst du ein kostenloses Token. Melde deine Adresse beim <a href="https://developer.chrome.com/origintrials/#/register_trial/4163014905550602241" rel="noopener">Origin Trial</a> an und schick das Token mit deinen Seiten mit. Für dich selbst reicht es, <code>chrome://flags/#enable-webmcp-testing</code> einzuschalten.</p>
+<p><b>Selbst ausprobieren:</b> <code>chrome://flags/#enable-webmcp-testing</code> einschalten, Chrome neu starten und deine App auf <code>localhost</code> öffnen. Die DevTools zeigen deine Tools unter Application, WebMCP, und können sie ausführen.</p>
+<p><b>Für Besucher mit Chrome:</b> Bis Chrome WebMCP für alle einschaltet, braucht deine Seite ein kostenloses Token. Melde ihre https-Adresse beim <a href="https://developer.chrome.com/origintrials/#/register_trial/4163014905550602241" rel="noopener">Origin Trial</a> an und sende das Token mit jeder Seite, als Header <code>Origin-Trial</code> oder als</p>
+<pre class="code"><code>&lt;meta http-equiv=&quot;origin-trial&quot; content=&quot;TOKEN&quot;&gt;</code></pre>
 <p>Welche Browser und Agenten mitmachen, steht auf der <a href="/de/#status">Startseite</a>.</p>
-
-<h2 id="claude-codex">Können Claude und Codex WebMCP?</h2>
-<p>Es gibt zwei Seiten. <b>Tools bauen:</b> Das können Claude Code und Codex, dafür ist dieser Skill da. <b>Tools aufrufen</b> ist Sache des Browsers oder Agenten, den der Besucher verwendet.</p>
-<p>Die <a href="https://github.com/webmachinelearning/webmcp/blob/main/implementation-status.md" rel="noopener">Liste der WebMCP-Gruppe</a> nennt als Aufrufer die ChatGPT-Desktop-App und Opera AI, Brave ab Jänner 2027. Claude stand am 26. Dezember 2026 nicht darauf. <a href="/de/docs/site-tools/">Tools in ChatGPT</a></p>
 
 <h2 id="old">Umstieg von Version 0.7</h2>
 <p>Installiere den Skill neu und starte <code>/webmcpify</code>. Er übernimmt deine freigegebenen Tools und stellt sie um. Workbench, Paritätsmodus und Mutation Journal gibt es nicht mehr. <a href="https://github.com/TueJon/webmcpify/blob/main/skills/webmcpify/references/patterns.md#coming-from-version-07-or-older" data-measure="github-outbound" rel="noopener">Was sich ändert</a> (Englisch)</p>
@@ -135,24 +154,7 @@
   <a href="/privacy.html?lang=de">Datenschutz</a>
   <button type="button" class="foot-btn" data-consent-open hidden>Cookie-Einstellungen</button>
 </div></footer>
-<div class="consent" id="consent" role="region" aria-label="Cookie-Einwilligung" hidden>
-  <div class="wrap consent-inner">
-    <p class="consent-text">Dürfen wir messen, wie diese Seite genutzt wird? <b>Statistik</b> verwendet Google Analytics 4 und dessen Cookies. <b>Marketing</b> gibt zusätzlich Nutzungssignale an unser Google-Ads-Konto weiter. Ohne Einwilligung wird nichts geladen. Die Wahl lässt sich jederzeit unten auf jeder Seite unter „Cookie-Einstellungen“ ändern. Verantwortlich: TWB-Digital OG. <a href="/privacy.html?lang=de">Datenschutzerklärung</a></p>
-    <div>
-      <fieldset class="consent-cats">
-        <legend class="sr-only">Einwilligungskategorien</legend>
-        <label class="consent-cat"><input type="checkbox" data-consent-cat="statistics"> Statistik</label>
-        <label class="consent-cat"><input type="checkbox" data-consent-cat="marketing" disabled> Marketing (braucht Statistik)</label>
-      </fieldset>
-      <div class="consent-actions">
-        <button type="button" class="btn" data-consent-decline>Alle ablehnen</button>
-        <button type="button" class="btn" data-consent-save>Auswahl speichern</button>
-        <button type="button" class="btn" data-consent-accept>Alle erlauben</button>
-      </div>
-    </div>
-  </div>
-</div>
-<p class="sr-only" role="status" id="status"></p>
+<p class="sr-only" role="status" id="announcement"></p>
 <script type="module" src="/site.js?v=0.8.0"></script>
 <script type="module" src="/consent.js"></script>
 <script type="module" src="/webmcp/site-tools.js?v=0.8.0"></script>

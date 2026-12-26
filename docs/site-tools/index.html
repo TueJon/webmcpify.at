@@ -33,6 +33,23 @@
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
+<div class="consent" id="consent" role="region" aria-label="Cookie consent" hidden>
+  <div class="wrap consent-inner">
+    <p class="consent-text">May we measure how this site is used? <b>Statistics</b> uses Google Analytics 4 and its cookies. <b>Marketing</b> also shares usage signals with our Google Ads account. Without your consent nothing is loaded. You can change your choice at any time under “Cookie settings” at the bottom of every page. Controller: TWB-Digital OG. <a href="/privacy.html?lang=en">Privacy policy</a></p>
+    <div>
+      <fieldset class="consent-cats">
+        <legend class="sr-only">Consent categories</legend>
+        <label class="consent-cat"><input type="checkbox" data-consent-cat="statistics"> Statistics</label>
+        <label class="consent-cat"><input type="checkbox" data-consent-cat="marketing" disabled> Marketing (needs Statistics)</label>
+      </fieldset>
+      <div class="consent-actions">
+        <button type="button" class="btn" data-consent-decline>Reject all</button>
+        <button type="button" class="btn" data-consent-save>Save choice</button>
+        <button type="button" class="btn" data-consent-accept>Allow all</button>
+      </div>
+    </div>
+  </div>
+</div>
 <header class="site"><div class="wrap">
   <a class="brand" href="/">webmcpify</a>
   <nav aria-label="Main">
@@ -45,7 +62,7 @@
 <main id="content">
 <div class="text">
 <h1>Use a site’s WebMCP tools in ChatGPT</h1>
-<p class="lead">ChatGPT calls them “Site tools”. They work in the browser built into the desktop app, on pages that offer tools.</p>
+<p class="lead">ChatGPT calls them “Site tools”. ChatGPT and Codex can use them in the browser built into the desktop app, on pages that offer tools.</p>
 <p class="muted small">From <a href="https://learn.chatgpt.com/docs/webmcp" rel="noopener">OpenAI’s documentation</a>, read on 26 December 2026. We have not tested it with a ChatGPT account of our own.</p>
 
 <h2>See which tools a page has</h2>
@@ -73,28 +90,11 @@
   <a href="/webmcp-agent-skill/">Guide</a>
   <a href="/docs/site-tools/">Tools in ChatGPT</a>
   <a href="https://webmachinelearning.github.io/webmcp/" rel="noopener">WebMCP draft</a>
-  <a href="/imprint.html">Imprint</a>
-  <a href="/privacy.html">Privacy</a>
+  <a href="/imprint.html?lang=en">Imprint</a>
+  <a href="/privacy.html?lang=en">Privacy</a>
   <button type="button" class="foot-btn" data-consent-open hidden>Cookie settings</button>
 </div></footer>
-<div class="consent" id="consent" role="region" aria-label="Cookie consent" hidden>
-  <div class="wrap consent-inner">
-    <p class="consent-text">May we measure how this site is used? <b>Statistics</b> uses Google Analytics 4 and its cookies. <b>Marketing</b> also shares usage signals with our Google Ads account. Without your consent nothing is loaded. You can change your choice at any time under “Cookie settings” at the bottom of every page. Controller: TWB-Digital OG. <a href="/privacy.html">Privacy policy</a></p>
-    <div>
-      <fieldset class="consent-cats">
-        <legend class="sr-only">Consent categories</legend>
-        <label class="consent-cat"><input type="checkbox" data-consent-cat="statistics"> Statistics</label>
-        <label class="consent-cat"><input type="checkbox" data-consent-cat="marketing" disabled> Marketing (needs Statistics)</label>
-      </fieldset>
-      <div class="consent-actions">
-        <button type="button" class="btn" data-consent-decline>Reject all</button>
-        <button type="button" class="btn" data-consent-save>Save choice</button>
-        <button type="button" class="btn" data-consent-accept>Allow all</button>
-      </div>
-    </div>
-  </div>
-</div>
-<p class="sr-only" role="status" id="status"></p>
+<p class="sr-only" role="status" id="announcement"></p>
 <script type="module" src="/site.js?v=0.8.0"></script>
 <script type="module" src="/consent.js"></script>
 <script type="module" src="/webmcp/site-tools.js?v=0.8.0"></script>

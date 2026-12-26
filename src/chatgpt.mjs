@@ -4,8 +4,8 @@ import { outside } from './layout.mjs';
 const body = (t) => `<div class="text">
 <h1>${t('Use a site’s WebMCP tools in ChatGPT', 'WebMCP-Tools einer Website in ChatGPT verwenden')}</h1>
 <p class="lead">${t(
-  'ChatGPT calls them “Site tools”. They work in the browser built into the desktop app, on pages that offer tools.',
-  'ChatGPT nennt sie „Site tools“. Sie funktionieren im eingebauten Browser der Desktop-App, auf Seiten, die Tools anbieten.')}</p>
+  'ChatGPT calls them “Site tools”. ChatGPT and Codex can use them in the browser built into the desktop app, on pages that offer tools.',
+  'ChatGPT nennt sie „Site tools“. ChatGPT und Codex können sie im eingebauten Browser der Desktop-App verwenden, auf Seiten, die Tools anbieten.')}</p>
 <p class="muted small">${t(
   `From ${outside(LINKS.openai, 'OpenAI’s documentation')}, read on ${DATE.en}. We have not tested it with a ChatGPT account of our own.`,
   `Aus der ${outside(LINKS.openai, 'Dokumentation von OpenAI')}, gelesen am ${DATE.de}. Mit einem eigenen ChatGPT-Konto haben wir es nicht getestet.`)}</p>

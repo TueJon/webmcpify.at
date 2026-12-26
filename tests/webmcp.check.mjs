@@ -27,6 +27,12 @@ export default {
         const shown = await page.text('#install-picker pre');
         assert.match(shown, /plugin install webmcpify@webmcpify/);
         assert.doesNotMatch(shown, /npx skills add/);
+
+        // The copy buttons only announce something and change nothing else.
+        const status = await page.text('#status');
+        await page.click('.hero [data-copy]');
+        await page.waitFor(() => document.querySelector('#announcement').textContent === 'Kopiert' || getSelection().toString());
+        assert.equal(await page.text('#status'), status);
       },
     },
   },

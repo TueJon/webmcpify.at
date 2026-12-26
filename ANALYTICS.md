@@ -118,6 +118,9 @@ Mechanics:
   click-ID page location) first, so `reviseQueued()` instead rewrites the
   pending redaction/update/config commands in place; once gtag.js owns the
   queue (it replaces `dataLayer.push`), the normal append path takes over.
+- **Withdrawal of Marketing after the tag has loaded**: `limitLocation()` sends the page
+  location again without the click ID (`config` with `update: true`). Checked on 2026-12-26 with
+  the real tag and intercepted requests: before, later events still carried the `gclid`.
 - **Consent Mode v2**: `installAnalytics()` queues Google's documented
   basic-mode sequence before injecting the script — fully denied
   `consent default`, `ads_data_redaction` when Marketing is denied, then the

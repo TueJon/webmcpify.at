@@ -127,7 +127,9 @@ footer a, .foot-btn { color: var(--muted); padding-block: 0.4rem; }
 .foot-btn { font: inherit; background: none; border: 0; text-decoration: underline; text-underline-offset: 0.17em; cursor: pointer; }
 footer a:hover, .foot-btn:hover { color: var(--ink); }
 
-/* Consent: all buttons look the same, on purpose. */
+/* Consent: all buttons look the same, on purpose. The space keeps focused links above the banner. */
+html:has(.consent:not([hidden])) { scroll-padding-bottom: 20rem; }
+html:has(.consent:not([hidden])) footer { padding-bottom: 20rem; }
 [hidden] { display: none !important; }
 .consent { position: fixed; inset: auto 0 0 0; z-index: 50; background: var(--bg); border-top: 2px solid var(--ink); max-height: 100dvh; overflow-y: auto; font-size: 0.93rem; line-height: 1.45; }
 .consent-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.8rem 2.5rem; align-items: center; padding-block: 0.9rem; }

@@ -28,8 +28,8 @@ export const SUPPORT = [
     en: 'Not built. Mozilla supports the proposal since 16 December.', de: 'Nicht eingebaut. Mozilla befürwortet den Vorschlag seit 16. Dezember.' },
   { name: 'Safari', state: 'no', link: LINKS.webkit,
     en: 'Not built. The WebKit team opposes the proposal.', de: 'Nicht eingebaut. Das WebKit-Team lehnt den Vorschlag ab.' },
-  { name: 'ChatGPT', state: 'yes', link: LINKS.openai,
-    en: 'The desktop app calls tools in its built-in browser and names them Site tools.', de: 'Die Desktop-App ruft Tools in ihrem eingebauten Browser auf und nennt sie Site tools.' },
+  { name: 'ChatGPT, Codex', state: 'yes', link: LINKS.openai,
+    en: 'ChatGPT and Codex call tools in the built-in browser of the desktop app, with a supported model.', de: 'ChatGPT und Codex rufen Tools im eingebauten Browser der Desktop-App auf, mit einem unterstützten Modell.' },
   { name: 'Opera', state: 'yes', link: LINKS.clients,
     en: 'The assistant Opera AI calls tools.', de: 'Der Assistent Opera AI ruft Tools auf.' },
   { name: 'Brave', state: 'planned', link: LINKS.clients,
@@ -37,6 +37,6 @@ export const SUPPORT = [
 ];
 
 export const INSTALL = {
-  npx: { label: { en: 'Any coding agent', de: 'Jeder Coding-Agent' }, commands: ['npx skills add TueJon/webmcpify'] },
+  npx: { label: { en: 'Agents that load skills', de: 'Agenten, die Skills laden' }, commands: ['npx skills add TueJon/webmcpify'] },
   plugin: { label: { en: 'Claude Code plugin', de: 'Plugin für Claude Code' }, commands: ['/plugin marketplace add TueJon/webmcpify', '/plugin install webmcpify@webmcpify'] },
 };

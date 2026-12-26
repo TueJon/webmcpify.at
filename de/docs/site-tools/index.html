@@ -33,6 +33,23 @@
 </head>
 <body>
 <a class="skip" href="#content">Zum Inhalt</a>
+<div class="consent" id="consent" role="region" aria-label="Cookie-Einwilligung" hidden>
+  <div class="wrap consent-inner">
+    <p class="consent-text">Dürfen wir messen, wie diese Seite genutzt wird? <b>Statistik</b> verwendet Google Analytics 4 und dessen Cookies. <b>Marketing</b> gibt zusätzlich Nutzungssignale an unser Google-Ads-Konto weiter. Ohne Einwilligung wird nichts geladen. Die Wahl lässt sich jederzeit unten auf jeder Seite unter „Cookie-Einstellungen“ ändern. Verantwortlich: TWB-Digital OG. <a href="/privacy.html?lang=de">Datenschutzerklärung</a></p>
+    <div>
+      <fieldset class="consent-cats">
+        <legend class="sr-only">Einwilligungskategorien</legend>
+        <label class="consent-cat"><input type="checkbox" data-consent-cat="statistics"> Statistik</label>
+        <label class="consent-cat"><input type="checkbox" data-consent-cat="marketing" disabled> Marketing (braucht Statistik)</label>
+      </fieldset>
+      <div class="consent-actions">
+        <button type="button" class="btn" data-consent-decline>Alle ablehnen</button>
+        <button type="button" class="btn" data-consent-save>Auswahl speichern</button>
+        <button type="button" class="btn" data-consent-accept>Alle erlauben</button>
+      </div>
+    </div>
+  </div>
+</div>
 <header class="site"><div class="wrap">
   <a class="brand" href="/de/">webmcpify</a>
   <nav aria-label="Hauptnavigation">
@@ -45,7 +62,7 @@
 <main id="content">
 <div class="text">
 <h1>WebMCP-Tools einer Website in ChatGPT verwenden</h1>
-<p class="lead">ChatGPT nennt sie „Site tools“. Sie funktionieren im eingebauten Browser der Desktop-App, auf Seiten, die Tools anbieten.</p>
+<p class="lead">ChatGPT nennt sie „Site tools“. ChatGPT und Codex können sie im eingebauten Browser der Desktop-App verwenden, auf Seiten, die Tools anbieten.</p>
 <p class="muted small">Aus der <a href="https://learn.chatgpt.com/docs/webmcp" rel="noopener">Dokumentation von OpenAI</a>, gelesen am 26. Dezember 2026. Mit einem eigenen ChatGPT-Konto haben wir es nicht getestet.</p>
 
 <h2>Sehen, welche Tools eine Seite hat</h2>
@@ -77,24 +94,7 @@
   <a href="/privacy.html?lang=de">Datenschutz</a>
   <button type="button" class="foot-btn" data-consent-open hidden>Cookie-Einstellungen</button>
 </div></footer>
-<div class="consent" id="consent" role="region" aria-label="Cookie-Einwilligung" hidden>
-  <div class="wrap consent-inner">
-    <p class="consent-text">Dürfen wir messen, wie diese Seite genutzt wird? <b>Statistik</b> verwendet Google Analytics 4 und dessen Cookies. <b>Marketing</b> gibt zusätzlich Nutzungssignale an unser Google-Ads-Konto weiter. Ohne Einwilligung wird nichts geladen. Die Wahl lässt sich jederzeit unten auf jeder Seite unter „Cookie-Einstellungen“ ändern. Verantwortlich: TWB-Digital OG. <a href="/privacy.html?lang=de">Datenschutzerklärung</a></p>
-    <div>
-      <fieldset class="consent-cats">
-        <legend class="sr-only">Einwilligungskategorien</legend>
-        <label class="consent-cat"><input type="checkbox" data-consent-cat="statistics"> Statistik</label>
-        <label class="consent-cat"><input type="checkbox" data-consent-cat="marketing" disabled> Marketing (braucht Statistik)</label>
-      </fieldset>
-      <div class="consent-actions">
-        <button type="button" class="btn" data-consent-decline>Alle ablehnen</button>
-        <button type="button" class="btn" data-consent-save>Auswahl speichern</button>
-        <button type="button" class="btn" data-consent-accept>Alle erlauben</button>
-      </div>
-    </div>
-  </div>
-</div>
-<p class="sr-only" role="status" id="status"></p>
+<p class="sr-only" role="status" id="announcement"></p>
 <script type="module" src="/site.js?v=0.8.0"></script>
 <script type="module" src="/consent.js"></script>
 <script type="module" src="/webmcp/site-tools.js?v=0.8.0"></script>

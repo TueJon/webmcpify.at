@@ -29,10 +29,27 @@
 <link rel="preload" href="/fonts/familjen-grotesk-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/site.css?v=0.8.0">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"webmcpify","url":"https://webmcpify.at/","softwareVersion":"0.8.0","description":"Agent skill that adds WebMCP tools to an existing web app.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","license":"https://opensource.org/license/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Jonas Tüchler","url":"https://jonastuechler.at"},"publisher":{"@type":"Organization","name":"TWB-Digital OG","url":"https://twb-digital.at"},"sameAs":["https://github.com/TueJon/webmcpify"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"webmcpify","url":"https://webmcpify.at/","inLanguage":"en","softwareVersion":"0.8.0","description":"Agent skill that adds WebMCP tools to an existing web app.","applicationCategory":"DeveloperApplication","softwareRequirements":"A coding agent that loads skills. Node 22 and Chrome for the checks.","license":"https://opensource.org/license/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Jonas Tüchler","url":"https://jonastuechler.at"},"publisher":{"@type":"Organization","name":"TWB-Digital OG","url":"https://twb-digital.at"},"sameAs":["https://github.com/TueJon/webmcpify"]}</script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
+<div class="consent" id="consent" role="region" aria-label="Cookie consent" hidden>
+  <div class="wrap consent-inner">
+    <p class="consent-text">May we measure how this site is used? <b>Statistics</b> uses Google Analytics 4 and its cookies. <b>Marketing</b> also shares usage signals with our Google Ads account. Without your consent nothing is loaded. You can change your choice at any time under “Cookie settings” at the bottom of every page. Controller: TWB-Digital OG. <a href="/privacy.html?lang=en">Privacy policy</a></p>
+    <div>
+      <fieldset class="consent-cats">
+        <legend class="sr-only">Consent categories</legend>
+        <label class="consent-cat"><input type="checkbox" data-consent-cat="statistics"> Statistics</label>
+        <label class="consent-cat"><input type="checkbox" data-consent-cat="marketing" disabled> Marketing (needs Statistics)</label>
+      </fieldset>
+      <div class="consent-actions">
+        <button type="button" class="btn" data-consent-decline>Reject all</button>
+        <button type="button" class="btn" data-consent-save>Save choice</button>
+        <button type="button" class="btn" data-consent-accept>Allow all</button>
+      </div>
+    </div>
+  </div>
+</div>
 <header class="site"><div class="wrap">
   <a class="brand" href="/">webmcpify</a>
   <nav aria-label="Main">
@@ -46,9 +63,9 @@
 <section class="hero"><div class="wrap">
   <div>
     <h1>Add WebMCP to your web app</h1>
-    <p class="lead">With WebMCP, the AI agent in a visitor’s browser can call your app’s functions instead of hunting for buttons. webmcpify is a skill for your coding agent: it proposes tools for your app, builds the ones you approve and calls each one in a real Chrome.</p>
+    <p class="lead">webmcpify is a skill for Claude Code, Codex and other coding agents. It adds tools to your app that AI agents in the browser can call, instead of hunting for buttons. You approve every tool, and each one is tried in a real Chrome.</p>
     <div class="cmd"><pre><code>npx skills add TueJon/webmcpify</code></pre><button class="btn" type="button" data-copy="npx skills add TueJon/webmcpify">Copy</button></div>
-    <p class="then">Then type <code>/webmcpify</code> in your project. Works with Claude Code, Codex, Cursor, opencode, Copilot and others. Free, MIT.</p>
+    <p class="then">Run this in a terminal, then open your project in the agent and type <code>/webmcpify</code> (in Codex <code>$webmcpify</code>). Free, MIT. <a href="#status">Who can use the tools today?</a></p>
   </div>
   <figure class="demo">
     <pre><code><span class="d">// the agent calls</span>
@@ -74,44 +91,44 @@ add_task({ name: "Buy milk" })
 <section id="status"><div class="wrap">
   <h2>WebMCP is early. This is where it stands.</h2>
   <p>Checked on 26 December 2026.</p>
-  <div class="scroll"><table class="stack">
-    <thead><tr><th scope="col">Where</th><th scope="col">Today</th><th scope="col">Details</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Chrome</th><td><span class="state trial">Trial</span></td><td>Origin trial since version 149: sites with a trial token have it. Chrome plans to switch it on for everyone in version 162, due 2 February 2027. Approval was requested on 23 December and is still open. <a href="https://chromestatus.com/feature/5117755740913664" rel="noopener">Source</a></td></tr>
-      <tr><th scope="row">Edge</th><td><span class="state trial">Trial</span></td><td>Origin trial since version 150. <a href="https://github.com/webmachinelearning/webmcp/blob/main/implementation-status.md" rel="noopener">Source</a></td></tr>
-      <tr><th scope="row">Firefox</th><td><span class="state no">No</span></td><td>Not built. Mozilla supports the proposal since 16 December. <a href="https://github.com/mozilla/standards-positions/issues/1412" rel="noopener">Source</a></td></tr>
-      <tr><th scope="row">Safari</th><td><span class="state no">No</span></td><td>Not built. The WebKit team opposes the proposal. <a href="https://github.com/WebKit/standards-positions/issues/670" rel="noopener">Source</a></td></tr>
-      <tr><th scope="row">ChatGPT</th><td><span class="state yes">Works</span></td><td>The desktop app calls tools in its built-in browser and names them Site tools. <a href="https://learn.chatgpt.com/docs/webmcp" rel="noopener">Source</a></td></tr>
-      <tr><th scope="row">Opera</th><td><span class="state yes">Works</span></td><td>The assistant Opera AI calls tools. <a href="https://github.com/webmachinelearning/webmcp/blob/main/implementation-status.md" rel="noopener">Source</a></td></tr>
-      <tr><th scope="row">Brave</th><td><span class="state planned">Announced</span></td><td>Announced for the assistant Leo in January 2027. <a href="https://github.com/webmachinelearning/webmcp/blob/main/implementation-status.md" rel="noopener">Source</a></td></tr>
+  <div class="scroll"><table role="table" class="stack">
+    <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Where</th><th role="columnheader" scope="col">Today</th><th role="columnheader" scope="col">Details</th></tr></thead>
+    <tbody role="rowgroup">
+      <tr role="row"><th role="rowheader" scope="row">Chrome</th><td role="cell"><span class="state trial">Trial</span></td><td role="cell">Origin trial since version 149: sites with a trial token have it. Chrome plans to switch it on for everyone in version 162, due 2 February 2027. Approval was requested on 23 December and is still open. <a href="https://chromestatus.com/feature/5117755740913664" rel="noopener">Source</a></td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Edge</th><td role="cell"><span class="state trial">Trial</span></td><td role="cell">Origin trial since version 150. <a href="https://github.com/webmachinelearning/webmcp/blob/main/implementation-status.md" rel="noopener">Source</a></td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Firefox</th><td role="cell"><span class="state no">No</span></td><td role="cell">Not built. Mozilla supports the proposal since 16 December. <a href="https://github.com/mozilla/standards-positions/issues/1412" rel="noopener">Source</a></td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Safari</th><td role="cell"><span class="state no">No</span></td><td role="cell">Not built. The WebKit team opposes the proposal. <a href="https://github.com/WebKit/standards-positions/issues/670" rel="noopener">Source</a></td></tr>
+      <tr role="row"><th role="rowheader" scope="row">ChatGPT, Codex</th><td role="cell"><span class="state yes">Works</span></td><td role="cell">ChatGPT and Codex call tools in the built-in browser of the desktop app, with a supported model. <a href="https://learn.chatgpt.com/docs/webmcp" rel="noopener">Source</a></td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Opera</th><td role="cell"><span class="state yes">Works</span></td><td role="cell">The assistant Opera AI calls tools. <a href="https://github.com/webmachinelearning/webmcp/blob/main/implementation-status.md" rel="noopener">Source</a></td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Brave</th><td role="cell"><span class="state planned">Announced</span></td><td role="cell">Announced for the assistant Leo in January 2027. <a href="https://github.com/webmachinelearning/webmcp/blob/main/implementation-status.md" rel="noopener">Source</a></td></tr>
     </tbody>
   </table></div>
   <p class="count">Out of 20 million page loads in Chrome, about <strong>190,000</strong> register a tool. About <strong>one</strong> calls one.
     <small>Chrome’s own counters of 24 December 2026: <a href="https://chromestatus.com/metrics/feature/timeline/popularity/5791" rel="noopener">0.96 % register</a>, <a href="https://chromestatus.com/metrics/feature/timeline/popularity/5943" rel="noopener">0.000005 % call</a>. They count calls through the page’s interface. Agents built into a browser may be missing.</small></p>
   <div class="two">
     <div><h3>Worth it now</h3><p>If your app has actions people repeat and you want to be ready when Chrome switches WebMCP on. The change is small, and visitors without WebMCP notice nothing.</p></div>
-    <div><h3>Not worth it yet</h3><p>If you expect visitors or sales from it. Until Chrome ships it, visitors only have your tools if you send a <a href="https://developer.chrome.com/origintrials/#/register_trial/4163014905550602241" rel="noopener">trial token</a>.</p></div>
+    <div><h3>Not worth it yet</h3><p>If you expect visitors or sales from it. Until Chrome ships it, visitors with Chrome only have your tools if your site sends a <a href="https://developer.chrome.com/origintrials/#/register_trial/4163014905550602241" rel="noopener">trial token</a>.</p></div>
   </div>
 </div></section>
 
 <section id="proof"><div class="wrap">
   <h2>Tried on two apps we did not write</h2>
-  <p>A coding agent got the skill and an app it did not know. Afterwards we called all eight tools ourselves in Chrome 156, 159 and 162. All worked.</p>
-  <div class="scroll"><table class="stack">
-    <thead><tr><th scope="col">App</th><th scope="col">Tools</th><th scope="col">Left out</th><th scope="col">Your code</th><th scope="col">Time</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">To-do list, React</th>
-        <td data-label="Tools"><code>show_tasks</code>, <code>add_task</code>, <code>set_task_completed</code>, <code>rename_task</code></td>
-        <td data-label="Left out">Deleting, because the app cannot undo it</td>
-        <td class="nowrap" data-label="Your code">11 lines added, 93 new</td><td class="nowrap" data-label="Time">2 minutes</td></tr>
-      <tr><th scope="row">Blog, Flask</th>
-        <td data-label="Tools"><code>list_posts</code>, <code>create_post</code>, <code>update_post</code>, <code>delete_post</code></td>
-        <td data-label="Left out">Login and registration</td>
-        <td class="nowrap" data-label="Your code">18 lines changed, 20 new</td><td class="nowrap" data-label="Time">3 minutes</td></tr>
+  <p>A coding agent got the skill and an app it did not know. All eight tools it built passed their checks in Chrome 156 and 159 and in a test build of Chrome 162 with the new API switched on.</p>
+  <div class="scroll"><table role="table" class="stack">
+    <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">App</th><th role="columnheader" scope="col">Tools</th><th role="columnheader" scope="col">Left out</th><th role="columnheader" scope="col">Changed</th><th role="columnheader" scope="col">Time</th></tr></thead>
+    <tbody role="rowgroup">
+      <tr role="row"><th role="rowheader" scope="row">To-do list, React</th>
+        <td role="cell" data-label="Tools"><code>show_tasks</code>, <code>add_task</code>, <code>set_task_completed</code>, <code>rename_task</code></td>
+        <td role="cell" data-label="Left out">Deleting, because the app cannot undo it</td>
+        <td role="cell" data-label="Changed">11 lines added, 93 in a new file</td><td role="cell" class="nowrap" data-label="Time">2 minutes</td></tr>
+      <tr role="row"><th role="rowheader" scope="row">Blog, Flask</th>
+        <td role="cell" data-label="Tools"><code>list_posts</code>, <code>create_post</code>, <code>update_post</code>, <code>delete_post</code></td>
+        <td role="cell" data-label="Left out">Login and registration</td>
+        <td role="cell" data-label="Changed">18 lines added, 7 removed, 20 in a new file</td><td role="cell" class="nowrap" data-label="Time">3 minutes</td></tr>
     </tbody>
   </table></div>
-  <p style="margin-top:1.2rem;max-width:66ch">In the blog the agent only fills in the forms. Saving and deleting stay with the person. Each app also gets one copied file of 105 lines and its checks. <a href="https://github.com/TueJon/webmcpify/tree/main/examples" data-measure="github-outbound" rel="noopener">See every changed line</a></p>
-  <p class="muted" style="margin-top:.7rem;max-width:66ch">What this does not show: how well a particular AI agent uses the tools, and how it goes in a large app.</p>
+  <p style="margin-top:1.2rem;max-width:66ch">In the blog the agent only fills in the forms. Saving and deleting stay with the person. Each app also gets one copied file of about 110 lines and its checks. <a href="https://github.com/TueJon/webmcpify/tree/main/examples" data-measure="github-outbound" rel="noopener">Read the notes and see every changed line</a></p>
+  <p class="muted" style="margin-top:.7rem;max-width:66ch">What this does not show: no AI agent has used the tools yet, only the check script. And two small apps say little about a large one.</p>
 </div></section>
 
 <section id="limits"><div class="wrap">
@@ -130,8 +147,8 @@ add_task({ name: "Buy milk" })
   <form class="pick" id="install-picker" toolname="show_install_command" tooldescription="Shows the commands for one way to install webmcpify on this page." toolautosubmit>
     <div class="bar">
       <label for="route">For</label>
-      <select id="route" name="route" required toolparamdescription="npx for any coding agent, plugin for Claude Code only">
-        <option value="npx">Any coding agent</option>
+      <select id="route" name="route" required toolparamdescription="npx for all agents that load skills, plugin for Claude Code only">
+        <option value="npx">Agents that load skills</option>
         <option value="plugin">Claude Code plugin</option>
       </select>
       <noscript><style>#install-picker .bar{display:none}</style></noscript>
@@ -149,7 +166,7 @@ add_task({ name: "Buy milk" })
   <h2>Questions</h2>
   <details><summary>What is WebMCP?</summary><p>A proposal for a web standard. A page describes functions, for example “add a task” with a name. The AI agent in the visitor’s browser can call them directly, with the visitor’s own login and in the open page. It is not a backend MCP server: there is no extra service and no new address.</p></details>
   <details><summary>Agents can already click. Why tools?</summary><p>They can, and for many pages that is enough. A tool pays off where clicking is slow or goes wrong: long forms, filters, lists, several steps in a row. It also tells the agent whether the action worked. That is why the skill suggests only a few tools.</p></details>
-  <details><summary>Is this a risk for my app?</summary><p>A tool can be called by any agent the visitor uses, with the visitor’s rights. It can do nothing the visitor could not do by hand, as long as your server checks permissions. The skill builds no tools for login, payment or permissions, and asks you separately for every tool that changes data on the server.</p></details>
+  <details><summary>Is this a risk for my app?</summary><p>Treat tool calls like any other input you do not trust. An agent can call a tool with the visitor’s rights, with any values and as often as it likes. So your server has to check permissions and input, as it should anyway. Also look at what each tool returns. The skill builds no tools for login, payment or permissions, and asks you separately for every tool that changes data on the server.</p></details>
   <details><summary>What happens in browsers without WebMCP?</summary><p>Nothing. The code looks for the API and stops if it is missing. The check script can open your pages without WebMCP and report script errors.</p></details>
   <details><summary>What does it cost?</summary><p>The skill is free and open source under the MIT license. Your coding agent uses tokens as with any other task. In our two test runs that was about 65,000 tokens each.</p></details>
 </div></section>
@@ -158,28 +175,11 @@ add_task({ name: "Buy milk" })
   <a href="/webmcp-agent-skill/">Guide</a>
   <a href="/docs/site-tools/">Tools in ChatGPT</a>
   <a href="https://webmachinelearning.github.io/webmcp/" rel="noopener">WebMCP draft</a>
-  <a href="/imprint.html">Imprint</a>
-  <a href="/privacy.html">Privacy</a>
+  <a href="/imprint.html?lang=en">Imprint</a>
+  <a href="/privacy.html?lang=en">Privacy</a>
   <button type="button" class="foot-btn" data-consent-open hidden>Cookie settings</button>
 </div></footer>
-<div class="consent" id="consent" role="region" aria-label="Cookie consent" hidden>
-  <div class="wrap consent-inner">
-    <p class="consent-text">May we measure how this site is used? <b>Statistics</b> uses Google Analytics 4 and its cookies. <b>Marketing</b> also shares usage signals with our Google Ads account. Without your consent nothing is loaded. You can change your choice at any time under “Cookie settings” at the bottom of every page. Controller: TWB-Digital OG. <a href="/privacy.html">Privacy policy</a></p>
-    <div>
-      <fieldset class="consent-cats">
-        <legend class="sr-only">Consent categories</legend>
-        <label class="consent-cat"><input type="checkbox" data-consent-cat="statistics"> Statistics</label>
-        <label class="consent-cat"><input type="checkbox" data-consent-cat="marketing" disabled> Marketing (needs Statistics)</label>
-      </fieldset>
-      <div class="consent-actions">
-        <button type="button" class="btn" data-consent-decline>Reject all</button>
-        <button type="button" class="btn" data-consent-save>Save choice</button>
-        <button type="button" class="btn" data-consent-accept>Allow all</button>
-      </div>
-    </div>
-  </div>
-</div>
-<p class="sr-only" role="status" id="status"></p>
+<p class="sr-only" role="status" id="announcement"></p>
 <script type="module" src="/site.js?v=0.8.0"></script>
 <script type="module" src="/consent.js"></script>
 <script type="module" src="/webmcp/site-tools.js?v=0.8.0"></script>
