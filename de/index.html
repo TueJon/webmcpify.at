@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>webmcpify: WebMCP für deine Web-App</title>
+<meta name="description" content="Ein WebMCP-Agent-Skill für Claude Code, Codex, Cursor und andere. Er schlägt Tools für deine Web-App vor, baut die freigegebenen und prüft jedes in Chrome.">
+<link rel="canonical" href="https://webmcpify.at/de/">
+<link rel="alternate" hreflang="en" href="https://webmcpify.at/">
+<link rel="alternate" hreflang="de" href="https://webmcpify.at/de/">
+<link rel="alternate" hreflang="x-default" href="https://webmcpify.at/">
+<link rel="describedby" href="/llms.txt" type="text/markdown">
+<link rel="webmcp" href="/.well-known/webmcp" type="application/json">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="webmcpify">
+<meta property="og:url" content="https://webmcpify.at/de/">
+<meta property="og:title" content="webmcpify: WebMCP für deine Web-App">
+<meta property="og:description" content="Ein WebMCP-Agent-Skill für Claude Code, Codex, Cursor und andere. Er schlägt Tools für deine Web-App vor, baut die freigegebenen und prüft jedes in Chrome.">
+<meta property="og:image" content="https://webmcpify.at/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="webmcpify: Add WebMCP to your web app">
+<meta property="og:locale" content="de_AT">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/familjen-grotesk-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/site.css?v=0.8.0">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"webmcpify","url":"https://webmcpify.at/","softwareVersion":"0.8.0","description":"Agent-Skill, der einer bestehenden Web-App WebMCP-Tools hinzufügt.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","license":"https://opensource.org/license/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Jonas Tüchler","url":"https://jonastuechler.at"},"publisher":{"@type":"Organization","name":"TWB-Digital OG","url":"https://twb-digital.at"},"sameAs":["https://github.com/TueJon/webmcpify"]}</script>
+</head>
+<body>
+<a class="skip" href="#content">Zum Inhalt</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/de/">webmcpify</a>
+  <nav aria-label="Hauptnavigation">
+    <a href="/de/webmcp-agent-skill/">Anleitung</a>
+    <a class="wide" href="/de/docs/site-tools/">ChatGPT</a>
+    <a href="https://github.com/TueJon/webmcpify" data-measure="github-outbound" rel="noopener">GitHub</a>
+    <a href="/" hreflang="en" lang="en">English</a>
+  </nav>
+</div></header>
+<main id="content">
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>WebMCP für deine Web-App</h1>
+    <p class="lead">Mit WebMCP ruft der KI-Agent im Browser die Funktionen deiner App auf, statt nach Knöpfen zu suchen. webmcpify ist ein Skill für deinen Coding-Agenten: Er schlägt Tools für deine App vor, baut die, die du freigibst, und ruft jedes in einem echten Chrome auf.</p>
+    <div class="cmd"><pre><code>npx skills add TueJon/webmcpify</code></pre><button class="btn" type="button" data-copy="npx skills add TueJon/webmcpify">Kopieren</button></div>
+    <p class="then">Dann in deinem Projekt <code>/webmcpify</code> eingeben. Läuft mit Claude Code, Codex, Cursor, opencode, Copilot und anderen. Kostenlos, MIT.</p>
+  </div>
+  <figure class="demo">
+    <pre><code><span class="d">// der Agent ruft auf</span>
+add_task({ name: "Buy milk" })
+<span class="d">// und bekommt zurück</span>
+{ task: { name: "Buy milk", … } }</code></pre>
+    <img src="/img/todo.webp" width="1100" height="520" alt="Aufgabenliste mit dem neuen Eintrag „Buy milk“ am Ende">
+    <figcaption>Echter Aufruf in Chrome 156. Die App ist das <a href="https://github.com/mdn/todo-react" rel="noopener">React-Tutorial von MDN</a>, das Tool wurde mit webmcpify gebaut.</figcaption>
+  </figure>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>So läuft es ab</h2>
+  <ol class="steps">
+    <li><h3>Ansehen</h3><p>Dein Coding-Agent liest, was deine App kann.</p></li>
+    <li><h3>Vorschlagen</h3><p>Du bekommst eine kurze Tabelle: was jedes Tool tut und was es ändert.</p></li>
+    <li class="you"><h3>Du gibst frei</h3><p>Vorher wird nichts gebaut. Tools, die Daten am Server ändern, gibst du einzeln frei.</p></li>
+    <li><h3>Bauen</h3><p>Tools rufen die Funktionen auf, die auch deine Knöpfe aufrufen. Kein Paket kommt dazu.</p></li>
+    <li><h3>Prüfen</h3><p>Ein Skript ruft jedes Tool in Chrome auf und sieht danach auf der Seite nach.</p></li>
+  </ol>
+</div></section>
+
+<section id="status"><div class="wrap">
+  <h2>WebMCP ist jung. So ist der Stand.</h2>
+  <p>Geprüft am 26. Dezember 2026.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th scope="col">Wo</th><th scope="col">Heute</th><th scope="col">Details</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Chrome</th><td><span class="state trial">Testphase</span></td><td>Origin Trial seit Version 149: Seiten mit Token haben es. Für alle einschalten will Chrome es in Version 162, geplant für den 2. Februar 2027. Die Freigabe ist seit 23. Dezember beantragt und noch offen. <a href="https://chromestatus.com/feature/5117755740913664" rel="noopener">Quelle</a></td></tr>
+      <tr><th scope="row">Edge</th><td><span class="state trial">Testphase</span></td><td>Origin Trial seit Version 150. <a href="https://github.com/webmachinelearning/webmcp/blob/main/implementation-status.md" rel="noopener">Quelle</a></td></tr>
+      <tr><th scope="row">Firefox</th><td><span class="state no">Nein</span></td><td>Nicht eingebaut. Mozilla befürwortet den Vorschlag seit 16. Dezember. <a href="https://github.com/mozilla/standards-positions/issues/1412" rel="noopener">Quelle</a></td></tr>
+      <tr><th scope="row">Safari</th><td><span class="state no">Nein</span></td><td>Nicht eingebaut. Das WebKit-Team lehnt den Vorschlag ab. <a href="https://github.com/WebKit/standards-positions/issues/670" rel="noopener">Quelle</a></td></tr>
+      <tr><th scope="row">ChatGPT</th><td><span class="state yes">Läuft</span></td><td>Die Desktop-App ruft Tools in ihrem eingebauten Browser auf und nennt sie Site tools. <a href="https://learn.chatgpt.com/docs/webmcp" rel="noopener">Quelle</a></td></tr>
+      <tr><th scope="row">Opera</th><td><span class="state yes">Läuft</span></td><td>Der Assistent Opera AI ruft Tools auf. <a href="https://github.com/webmachinelearning/webmcp/blob/main/implementation-status.md" rel="noopener">Quelle</a></td></tr>
+      <tr><th scope="row">Brave</th><td><span class="state planned">Angekündigt</span></td><td>Für den Assistenten Leo im Jänner 2027 angekündigt. <a href="https://github.com/webmachinelearning/webmcp/blob/main/implementation-status.md" rel="noopener">Quelle</a></td></tr>
+    </tbody>
+  </table></div>
+  <p class="count">Von 20 Millionen Seitenaufrufen in Chrome melden rund <strong>190.000</strong> ein Tool an. Aufgerufen wird es bei etwa <strong>einem</strong>.
+    <small>Chromes eigene Zähler vom 24. Dezember 2026: <a href="https://chromestatus.com/metrics/feature/timeline/popularity/5791" rel="noopener">0,96 % melden an</a>, <a href="https://chromestatus.com/metrics/feature/timeline/popularity/5943" rel="noopener">0,000005 % rufen auf</a>. Gezählt werden Aufrufe über die Schnittstelle der Seite. In Browser eingebaute Agenten können fehlen.</small></p>
+  <div class="two">
+    <div><h3>Lohnt sich jetzt</h3><p>Wenn Leute in deiner App immer wieder dasselbe tun und du bereit sein willst, sobald Chrome WebMCP einschaltet. Die Änderung ist klein, und wer kein WebMCP hat, merkt nichts davon.</p></div>
+    <div><h3>Lohnt sich noch nicht</h3><p>Wenn du dir davon Besucher oder Umsatz erwartest. Bis Chrome es ausliefert, haben Besucher deine Tools nur, wenn du ein <a href="https://developer.chrome.com/origintrials/#/register_trial/4163014905550602241" rel="noopener">Token für die Testphase</a> mitschickst.</p></div>
+  </div>
+</div></section>
+
+<section id="proof"><div class="wrap">
+  <h2>Ausprobiert an zwei fremden Apps</h2>
+  <p>Ein Coding-Agent bekam den Skill und eine App, die er nicht kannte. Danach haben wir alle acht Tools selbst in Chrome 156, 159 und 162 aufgerufen. Alle haben funktioniert.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th scope="col">App</th><th scope="col">Tools</th><th scope="col">Weggelassen</th><th scope="col">Dein Code</th><th scope="col">Dauer</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Aufgabenliste, React</th>
+        <td data-label="Tools"><code>show_tasks</code>, <code>add_task</code>, <code>set_task_completed</code>, <code>rename_task</code></td>
+        <td data-label="Weggelassen">Löschen, weil die App es nicht rückgängig machen kann</td>
+        <td class="nowrap" data-label="Dein Code">11 Zeilen ergänzt, 93 neu</td><td class="nowrap" data-label="Dauer">2 Minuten</td></tr>
+      <tr><th scope="row">Blog, Flask</th>
+        <td data-label="Tools"><code>list_posts</code>, <code>create_post</code>, <code>update_post</code>, <code>delete_post</code></td>
+        <td data-label="Weggelassen">Anmeldung und Registrierung</td>
+        <td class="nowrap" data-label="Dein Code">18 Zeilen geändert, 20 neu</td><td class="nowrap" data-label="Dauer">3 Minuten</td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin-top:1.2rem;max-width:66ch">Im Blog füllt der Agent die Formulare nur aus. Speichern und Löschen bleiben beim Menschen. Dazu kommen je App eine kopierte Datei mit 105 Zeilen und die Prüfungen. <a href="https://github.com/TueJon/webmcpify/tree/main/examples" data-measure="github-outbound" rel="noopener">Jede geänderte Zeile ansehen</a></p>
+  <p class="muted" style="margin-top:.7rem;max-width:66ch">Was das nicht zeigt: wie gut ein bestimmter KI-Agent die Tools verwendet und wie es in einer großen App läuft.</p>
+</div></section>
+
+<section id="limits"><div class="wrap">
+  <h2>Wovon es die Finger lässt</h2>
+  <ul class="limits">
+    <li>Für Anmeldung, Registrierung, Zahlung, Abrechnung und Rechte gibt es keine Tools.</li>
+    <li>Endgültig gelöscht wird nur, wenn ein Mensch den Knopf drückt.</li>
+    <li>Dein Server prüft weiter alles. Tools gehen denselben Weg wie deine Oberfläche.</li>
+    <li>Kein Aufräumen nebenbei, keine neuen Pakete, keine Commits ohne dein Wort.</li>
+  </ul>
+  <p class="muted" style="margin-top:1.1rem;max-width:66ch">Das sind Anweisungen an einen Coding-Agenten, keine Sperre. Lies die Änderungen, bevor du sie veröffentlichst.</p>
+</div></section>
+
+<section id="install"><div class="wrap">
+  <h2>Installieren</h2>
+  <form class="pick" id="install-picker" toolname="show_install_command" tooldescription="Zeigt auf dieser Seite die Befehle für einen Weg, webmcpify zu installieren." toolautosubmit>
+    <div class="bar">
+      <label for="route">Für</label>
+      <select id="route" name="route" required toolparamdescription="npx für jeden Coding-Agenten, plugin nur für Claude Code">
+        <option value="npx">Jeder Coding-Agent</option>
+        <option value="plugin">Plugin für Claude Code</option>
+      </select>
+      <noscript><style>#install-picker .bar{display:none}</style></noscript>
+      <button class="btn" type="button" data-copy="">Kopieren</button>
+    </div>
+    <pre><code data-route="npx">npx skills add TueJon/webmcpify
+</code><code data-route="plugin">/plugin marketplace add TueJon/webmcpify
+/plugin install webmcpify@webmcpify
+</code></pre>
+  </form>
+  <p style="margin-top:1rem;max-width:64ch">Dann das Repository deiner App im Coding-Agenten öffnen und <code>/webmcpify</code> eingeben. Mit <code>/webmcpify plan</code> bekommst du nur den Vorschlag. <a href="/de/webmcp-agent-skill/">Zur Anleitung</a></p>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2>Fragen</h2>
+  <details><summary>Was ist WebMCP?</summary><p>Ein Vorschlag für einen Webstandard. Eine Seite beschreibt Funktionen, zum Beispiel „Aufgabe hinzufügen“ mit einem Namen. Der KI-Agent im Browser kann sie direkt aufrufen, mit der Anmeldung des Besuchers und in der offenen Seite. Es ist kein MCP-Server im Backend: Es gibt keinen zusätzlichen Dienst und keine neue Adresse.</p></details>
+  <details><summary>Agenten können doch schon klicken. Wozu Tools?</summary><p>Können sie, und für viele Seiten reicht das. Ein Tool lohnt sich dort, wo Klicken langsam ist oder schiefgeht: lange Formulare, Filter, Listen, mehrere Schritte hintereinander. Es sagt dem Agenten auch, ob die Aktion geklappt hat. Deshalb schlägt der Skill nur wenige Tools vor.</p></details>
+  <details><summary>Ist das ein Risiko für meine App?</summary><p>Ein Tool kann jeder Agent aufrufen, den ein Besucher verwendet, mit dessen Rechten. Es kann nichts, was der Besucher nicht auch von Hand könnte, solange dein Server die Rechte prüft. Der Skill baut keine Tools für Anmeldung, Zahlung oder Rechte und fragt dich bei jedem Tool einzeln, das Daten am Server ändert.</p></details>
+  <details><summary>Was passiert in Browsern ohne WebMCP?</summary><p>Nichts. Der Code sucht die Schnittstelle und hört auf, wenn sie fehlt. Das Prüfskript kann deine Seiten auch ohne WebMCP öffnen und Skriptfehler melden.</p></details>
+  <details><summary>Was kostet es?</summary><p>Der Skill ist kostenlos und Open Source unter der MIT-Lizenz. Dein Coding-Agent verbraucht Tokens wie bei jeder anderen Aufgabe. In unseren zwei Testläufen waren es je rund 65.000.</p></details>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <a href="/de/webmcp-agent-skill/">Anleitung</a>
+  <a href="/de/docs/site-tools/">Tools in ChatGPT</a>
+  <a href="https://webmachinelearning.github.io/webmcp/" rel="noopener">WebMCP-Entwurf</a>
+  <a href="/imprint.html?lang=de">Impressum</a>
+  <a href="/privacy.html?lang=de">Datenschutz</a>
+  <button type="button" class="foot-btn" data-consent-open hidden>Cookie-Einstellungen</button>
+</div></footer>
+<div class="consent" id="consent" role="region" aria-label="Cookie-Einwilligung" hidden>
+  <div class="wrap consent-inner">
+    <p class="consent-text">Dürfen wir messen, wie diese Seite genutzt wird? <b>Statistik</b> verwendet Google Analytics 4 und dessen Cookies. <b>Marketing</b> gibt zusätzlich Nutzungssignale an unser Google-Ads-Konto weiter. Ohne Einwilligung wird nichts geladen. Die Wahl lässt sich jederzeit unten auf jeder Seite unter „Cookie-Einstellungen“ ändern. Verantwortlich: TWB-Digital OG. <a href="/privacy.html?lang=de">Datenschutzerklärung</a></p>
+    <div>
+      <fieldset class="consent-cats">
+        <legend class="sr-only">Einwilligungskategorien</legend>
+        <label class="consent-cat"><input type="checkbox" data-consent-cat="statistics"> Statistik</label>
+        <label class="consent-cat"><input type="checkbox" data-consent-cat="marketing" disabled> Marketing (braucht Statistik)</label>
+      </fieldset>
+      <div class="consent-actions">
+        <button type="button" class="btn" data-consent-decline>Alle ablehnen</button>
+        <button type="button" class="btn" data-consent-save>Auswahl speichern</button>
+        <button type="button" class="btn" data-consent-accept>Alle erlauben</button>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="sr-only" role="status" id="status"></p>
+<script type="module" src="/site.js?v=0.8.0"></script>
+<script type="module" src="/consent.js"></script>
+<script type="module" src="/webmcp/site-tools.js?v=0.8.0"></script>
+</body>
+</html>

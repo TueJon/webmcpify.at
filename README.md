@@ -5,58 +5,54 @@ makes existing web apps agent-ready via [WebMCP](https://webmachinelearning.gith
 (`document.modelContext`), with a human approval gate and real-browser verification of
 every exposed tool.
 
-This repository contains the static site. It uses plain HTML, CSS and JavaScript,
-plus dependency-free generators for derived files.
-
-Routes:
+This repository contains the static site: plain HTML, CSS and JavaScript, written by one
+script without dependencies.
 
 | Path | Purpose |
 |---|---|
-| `/` · `/de/` | Start page in English and German |
-| `/webmcp-agent-skill/` | WebMCP agent skill overview and installation instructions |
-| `/docs/` | Technical documentation |
-| `/docs/site-tools/` | ChatGPT Site tools setup and troubleshooting guide |
-| `/imprint.html` · `/privacy.html` | legal pages (`noindex`) |
+| `/` · `/de/` | Start page |
+| `/webmcp-agent-skill/` · `/de/webmcp-agent-skill/` | Guide |
+| `/docs/site-tools/` · `/de/docs/site-tools/` | WebMCP tools in ChatGPT |
+| `/docs/` | Forwards to the guide |
+| `/imprint.html` · `/privacy.html` | Legal pages in both languages (`noindex`) |
 
 Production: https://webmcpify.at
 
-Google Analytics 4 measurement is documented in
-[`ANALYTICS.md`](ANALYTICS.md). It is live behind a two-category consent
-banner (Statistics / Marketing); the compliance record lives in
-[`docs/LEGAL_COMPLIANCE_PLAN.md`](docs/LEGAL_COMPLIANCE_PLAN.md).
-
 ## Development
 
-After editing `index.html`, regenerate and commit the German page:
+Edit `src/`, then run
 
 ```sh
-python3 build-de.py
-```
-
-After changing a tool contract, regenerate and commit the discovery manifest:
-
-```sh
-node build-manifest.mjs
-```
-
-Run the dependency-free contract tests with:
-
-```sh
+node build.mjs
 node --test 'tests/*.test.mjs'
 ```
 
-## Agent surface
+and commit the result. The generated files are `index.html` in every folder, `llms.txt`,
+`sitemap.xml`, `webmcp/facts.js` and `.well-known/webmcp.json`.
 
-The site is itself agent-ready, in the three layers a WebMCP integration can have:
+**Claims about WebMCP live in `src/facts.mjs`**, with a date and a source each. Check them there
+when something changes, and move the date only after checking all of them. The page states test results: they come
+from [`examples/`](https://github.com/TueJon/webmcpify/tree/main/examples) in the skill.
 
-- **Imperative** — tool contracts in `webmcp/tools.js` are registered through
-  `document.modelContext` by `webmcp/site-tools.js`.
-- **Declarative** — the install form exposes an equivalent tool through HTML
-  attributes and keeps the same workflow available without scripting.
-- **Pre-visit discovery** — [`.well-known/webmcp.json`](.well-known/webmcp.json)
-  advertises the available tools to compatible crawlers and inspectors.
+`webmcp/webmcpify.js` is a copy of the skill's `templates/webmcpify.js`.
+
+## The site's own tools
+
+Two tools are registered in JavaScript (`webmcp/tools.js`), a third is the install form on the start
+page. Check them in a real Chrome with the skill's script:
+
+```sh
+python3 -m http.server 8000 &
+node ../webmcpify/skills/webmcpify/scripts/check.mjs tests/webmcp.check.mjs --url http://localhost:8000
+```
+
+Visitors without an origin trial token or a browser with WebMCP do not have these tools.
+
+## Measurement
+
+Google Analytics 4 runs only after consent: [`ANALYTICS.md`](ANALYTICS.md),
+[`docs/LEGAL_COMPLIANCE_PLAN.md`](docs/LEGAL_COMPLIANCE_PLAN.md).
 
 ## Deploy
 
-Pull requests run the contract tests and generated-file checks. Merges to `main`
-deploy automatically and verify the public routes.
+Pull requests run the tests. A merge to `main` deploys and checks the public addresses.

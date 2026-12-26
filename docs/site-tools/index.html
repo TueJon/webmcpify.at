@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatGPT Site tools: use WebMCP tools | webmcpify</title>
+<meta name="description" content="Where to find a website’s WebMCP tools in the ChatGPT desktop app, and what to check when a tool is missing.">
+<link rel="canonical" href="https://webmcpify.at/docs/site-tools/">
+<link rel="alternate" hreflang="en" href="https://webmcpify.at/docs/site-tools/">
+<link rel="alternate" hreflang="de" href="https://webmcpify.at/de/docs/site-tools/">
+<link rel="alternate" hreflang="x-default" href="https://webmcpify.at/docs/site-tools/">
+<link rel="describedby" href="/llms.txt" type="text/markdown">
+<link rel="webmcp" href="/.well-known/webmcp" type="application/json">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="webmcpify">
+<meta property="og:url" content="https://webmcpify.at/docs/site-tools/">
+<meta property="og:title" content="ChatGPT Site tools: use WebMCP tools | webmcpify">
+<meta property="og:description" content="Where to find a website’s WebMCP tools in the ChatGPT desktop app, and what to check when a tool is missing.">
+<meta property="og:image" content="https://webmcpify.at/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="webmcpify: Add WebMCP to your web app">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="de_AT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/familjen-grotesk-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/site.css?v=0.8.0">
+
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/">webmcpify</a>
+  <nav aria-label="Main">
+    <a href="/webmcp-agent-skill/">Guide</a>
+    <a class="wide" href="/docs/site-tools/" aria-current="page">ChatGPT</a>
+    <a href="https://github.com/TueJon/webmcpify" data-measure="github-outbound" rel="noopener">GitHub</a>
+    <a href="/de/docs/site-tools/" hreflang="de" lang="de">Deutsch</a>
+  </nav>
+</div></header>
+<main id="content">
+<div class="text">
+<h1>Use a site’s WebMCP tools in ChatGPT</h1>
+<p class="lead">ChatGPT calls them “Site tools”. They work in the browser built into the desktop app, on pages that offer tools.</p>
+<p class="muted small">From <a href="https://learn.chatgpt.com/docs/webmcp" rel="noopener">OpenAI’s documentation</a>, read on 26 December 2026. We have not tested it with a ChatGPT account of our own.</p>
+
+<h2>See which tools a page has</h2>
+<ol>
+  <li>Update the ChatGPT desktop app and open the page in its built-in browser.</li>
+  <li>Choose <b>Site tools</b> in the address bar.</li>
+  <li>Open <b>Available site tools</b>. The list shows what the open page offers right now.</li>
+</ol>
+<p>To try it, use this website: it offers <code>get_install_command</code>, <code>get_webmcp_support</code> and, on the start page, <code>show_install_command</code>.</p>
+
+<h2>If your tool is missing</h2>
+<ul>
+  <li><b>No “Site tools” at all:</b> it needs a supported model. In a company account the administrator may have turned it off. In the app, look under Settings, Browser, Permissions.</li>
+  <li><b>The tool is not on the list:</b> the page must use https. Check in Chrome’s DevTools under Application, WebMCP, whether it registers the tool there.</li>
+  <li><b>It was there and is gone:</b> tools belong to the open page. They disappear when the page is closed or another one is opened.</li>
+  <li><b>ChatGPT clicks instead:</b> that alone does not mean your tool is broken. Look at the list first.</li>
+</ul>
+
+<h2>Which interface ChatGPT reads</h2>
+<p>OpenAI describes <code>document.modelContext</code>, the interface of Chrome’s origin trial. The newer <code>window.toolManager</code> is not mentioned there yet. Tools built with webmcpify register with whichever one the browser has.</p>
+<p>ChatGPT may ask for confirmation before a call. A check in Chrome shows that your tool works. It does not show that a certain ChatGPT account can use it.</p>
+</div>
+</main>
+<footer><div class="wrap">
+  <a href="/webmcp-agent-skill/">Guide</a>
+  <a href="/docs/site-tools/">Tools in ChatGPT</a>
+  <a href="https://webmachinelearning.github.io/webmcp/" rel="noopener">WebMCP draft</a>
+  <a href="/imprint.html">Imprint</a>
+  <a href="/privacy.html">Privacy</a>
+  <button type="button" class="foot-btn" data-consent-open hidden>Cookie settings</button>
+</div></footer>
+<div class="consent" id="consent" role="region" aria-label="Cookie consent" hidden>
+  <div class="wrap consent-inner">
+    <p class="consent-text">May we measure how this site is used? <b>Statistics</b> uses Google Analytics 4 and its cookies. <b>Marketing</b> also shares usage signals with our Google Ads account. Without your consent nothing is loaded. You can change your choice at any time under “Cookie settings” at the bottom of every page. Controller: TWB-Digital OG. <a href="/privacy.html">Privacy policy</a></p>
+    <div>
+      <fieldset class="consent-cats">
+        <legend class="sr-only">Consent categories</legend>
+        <label class="consent-cat"><input type="checkbox" data-consent-cat="statistics"> Statistics</label>
+        <label class="consent-cat"><input type="checkbox" data-consent-cat="marketing" disabled> Marketing (needs Statistics)</label>
+      </fieldset>
+      <div class="consent-actions">
+        <button type="button" class="btn" data-consent-decline>Reject all</button>
+        <button type="button" class="btn" data-consent-save>Save choice</button>
+        <button type="button" class="btn" data-consent-accept>Allow all</button>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="sr-only" role="status" id="status"></p>
+<script type="module" src="/site.js?v=0.8.0"></script>
+<script type="module" src="/consent.js"></script>
+<script type="module" src="/webmcp/site-tools.js?v=0.8.0"></script>
+</body>
+</html>

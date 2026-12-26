@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebMCP agent skill for Claude Code &amp; Codex | webmcpify</title>
+<meta name="description" content="Install the skill, approve the proposed tools and have each one called in a real Chrome. Guide for Claude Code, Codex, Cursor and other coding agents.">
+<link rel="canonical" href="https://webmcpify.at/webmcp-agent-skill/">
+<link rel="alternate" hreflang="en" href="https://webmcpify.at/webmcp-agent-skill/">
+<link rel="alternate" hreflang="de" href="https://webmcpify.at/de/webmcp-agent-skill/">
+<link rel="alternate" hreflang="x-default" href="https://webmcpify.at/webmcp-agent-skill/">
+<link rel="describedby" href="/llms.txt" type="text/markdown">
+<link rel="webmcp" href="/.well-known/webmcp" type="application/json">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="webmcpify">
+<meta property="og:url" content="https://webmcpify.at/webmcp-agent-skill/">
+<meta property="og:title" content="WebMCP agent skill for Claude Code &amp; Codex | webmcpify">
+<meta property="og:description" content="Install the skill, approve the proposed tools and have each one called in a real Chrome. Guide for Claude Code, Codex, Cursor and other coding agents.">
+<meta property="og:image" content="https://webmcpify.at/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="webmcpify: Add WebMCP to your web app">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="de_AT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/familjen-grotesk-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/site.css?v=0.8.0">
+
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/">webmcpify</a>
+  <nav aria-label="Main">
+    <a href="/webmcp-agent-skill/" aria-current="page">Guide</a>
+    <a class="wide" href="/docs/site-tools/">ChatGPT</a>
+    <a href="https://github.com/TueJon/webmcpify" data-measure="github-outbound" rel="noopener">GitHub</a>
+    <a href="/de/webmcp-agent-skill/" hreflang="de" lang="de">Deutsch</a>
+  </nav>
+</div></header>
+<main id="content">
+<div class="text">
+<h1>The WebMCP agent skill: a guide</h1>
+<p class="lead">webmcpify teaches your coding agent, such as Claude Code or Codex, to add WebMCP to a web app you already have. This page shows how to install it, what it asks you and what it leaves in your code.</p>
+
+<h2 id="install">Install</h2>
+<p>For Claude Code, Codex, Cursor, opencode, GitHub Copilot and other agents that load skills:</p>
+<div class="cmd"><pre><code>npx skills add TueJon/webmcpify</code></pre><button class="btn" type="button" data-copy="npx skills add TueJon/webmcpify">Copy</button></div>
+<p>In Claude Code it also works as a plugin:</p>
+<div class="cmd"><pre><code>/plugin marketplace add TueJon/webmcpify</code></pre><button class="btn" type="button" data-copy="/plugin marketplace add TueJon/webmcpify">Copy</button></div>
+<div class="cmd"><pre><code>/plugin install webmcpify@webmcpify</code></pre><button class="btn" type="button" data-copy="/plugin install webmcpify@webmcpify">Copy</button></div>
+<p>Or copy the folder <a href="https://github.com/TueJon/webmcpify/tree/main/skills/webmcpify" data-measure="github-outbound" rel="noopener"><code>skills/webmcpify</code></a> to your agent’s skills directory. To check the tools you need Node 22 and Chrome.</p>
+
+<h2 id="run">Run it</h2>
+<p>Open your app’s repository in the coding agent and type one of these:</p>
+<ul>
+  <li><code>/webmcpify</code> does everything and stops once to ask you.</li>
+  <li><code>/webmcpify plan</code> only makes the proposal and changes no code.</li>
+  <li><code>/webmcpify check</code> calls the existing tools again and repairs what fails.</li>
+</ul>
+<p>You can add what to cover, for example “only the search”.</p>
+
+<h2 id="approve">What you approve</h2>
+<p>The agent shows you a table like this one and says what it left out:</p>
+<div class="scroll"><table class="stack">
+  <thead><tr><th scope="col">Tool</th><th scope="col">What it does</th><th scope="col">Changes</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><code>list_posts</code></th><td>Returns the posts on the front page</td><td data-label="Changes">nothing</td></tr>
+    <tr><th scope="row"><code>create_post</code></th><td>Fills in the form, the person presses Save</td><td data-label="Changes"><b>server</b></td></tr>
+  </tbody>
+</table></div>
+<p>Tools that change data on the server you approve one by one. The table stays in your repository as <code>WEBMCP.md</code>, with your approvals and with the date and Chrome version of the last check.</p>
+
+<h2 id="code">What ends up in your code</h2>
+<p>A form becomes a tool through a few attributes. The agent fills it in, the person sends it:</p>
+<pre class="code"><code>&lt;form action=&quot;/contact&quot; method=&quot;post&quot;
+      toolname=&quot;write_message&quot;
+      tooldescription=&quot;Fills in the contact form. The user sends it.&quot;&gt;
+  &lt;input name=&quot;email&quot; type=&quot;email&quot; required
+         toolparamdescription=&quot;Address for the reply&quot;&gt;
+  &lt;button&gt;Send&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+<p>Everything else is registered in JavaScript and calls a function your interface already uses:</p>
+<pre class="code"><code>registerTools([{
+  name: 'search_orders',
+  naturalLanguageProperties: {
+    description: 'Filters the order list by customer name or order number.',
+    inputSchema: {
+      type: 'object',
+      properties: { query: { type: 'string', description: 'Name or number' } },
+      required: ['query'],
+    },
+    outputSchema: {},
+    annotations: { effectHint: 'modifies', outputTrustHint: 'untrusted' },
+  },
+  async execute({ query }) {
+    const orders = await searchOrders(query);   // your existing function
+    return { count: orders.length, orders: orders.slice(0, 10) };
+  },
+}]);</code></pre>
+<p>This is the shape of the current draft. <a href="https://github.com/TueJon/webmcpify/blob/main/skills/webmcpify/templates/webmcpify.ts" data-measure="github-outbound" rel="noopener"><code>registerTools</code></a> comes from one small file that is copied into your app. It translates the tools for the Chrome versions people have today, checks the input, and does nothing where WebMCP is missing. Once the final API is everywhere, you delete the file.</p>
+
+<h2 id="check">How the tools are checked</h2>
+<p>The coding agent writes a small file with checks. A script that comes with the skill opens your app in Chrome, calls each tool the way an AI agent would and looks at the page afterwards. It also tries a call the tool must refuse.</p>
+<pre class="code"><code>Chrome/162.0.8240.0, window.toolManager, 2026-12-26
+✓ show_tasks  /  400 ms
+✓ add_task  /  305 ms
+✓ set_task_completed  /  352 ms
+✓ rename_task  /  248 ms
+4 tools checked</code></pre>
+<p>The checks work with the origin trial and with the coming API. <a href="https://github.com/TueJon/webmcpify/blob/main/skills/webmcpify/references/checking.md" data-measure="github-outbound" rel="noopener">How to write checks</a></p>
+
+<h2 id="visitors">Getting the tools to visitors</h2>
+<p>Until Chrome switches WebMCP on for everyone, you need a free token. Register your address for the <a href="https://developer.chrome.com/origintrials/#/register_trial/4163014905550602241" rel="noopener">origin trial</a> and send the token with your pages. For yourself it is enough to switch on <code>chrome://flags/#enable-webmcp-testing</code>.</p>
+<p>Which browsers and agents take part is on the <a href="/#status">start page</a>.</p>
+
+<h2 id="claude-codex">Do Claude and Codex support WebMCP?</h2>
+<p>There are two sides. <b>Building tools:</b> Claude Code and Codex can, that is what this skill is for. <b>Calling tools</b> on a page is up to the browser or agent the visitor uses.</p>
+<p>The <a href="https://github.com/webmachinelearning/webmcp/blob/main/implementation-status.md" rel="noopener">list kept by the WebMCP group</a> names the ChatGPT desktop app and Opera AI as callers, and Brave for January 2027. Claude was not on it on 26 December 2026. <a href="/docs/site-tools/">Tools in ChatGPT</a></p>
+
+<h2 id="old">Coming from version 0.7</h2>
+<p>Install the skill again and run <code>/webmcpify</code>. It takes over your approved tools and converts them. The Workbench, the parity mode and the mutation journal are gone. <a href="https://github.com/TueJon/webmcpify/blob/main/skills/webmcpify/references/patterns.md#coming-from-version-07-or-older" data-measure="github-outbound" rel="noopener">What changes</a></p>
+<p class="muted small">Written for version 0.8.0, 26 December 2026. <a href="https://github.com/TueJon/webmcpify/releases" data-measure="github-outbound" rel="noopener">All versions</a></p>
+</div>
+</main>
+<footer><div class="wrap">
+  <a href="/webmcp-agent-skill/">Guide</a>
+  <a href="/docs/site-tools/">Tools in ChatGPT</a>
+  <a href="https://webmachinelearning.github.io/webmcp/" rel="noopener">WebMCP draft</a>
+  <a href="/imprint.html">Imprint</a>
+  <a href="/privacy.html">Privacy</a>
+  <button type="button" class="foot-btn" data-consent-open hidden>Cookie settings</button>
+</div></footer>
+<div class="consent" id="consent" role="region" aria-label="Cookie consent" hidden>
+  <div class="wrap consent-inner">
+    <p class="consent-text">May we measure how this site is used? <b>Statistics</b> uses Google Analytics 4 and its cookies. <b>Marketing</b> also shares usage signals with our Google Ads account. Without your consent nothing is loaded. You can change your choice at any time under “Cookie settings” at the bottom of every page. Controller: TWB-Digital OG. <a href="/privacy.html">Privacy policy</a></p>
+    <div>
+      <fieldset class="consent-cats">
+        <legend class="sr-only">Consent categories</legend>
+        <label class="consent-cat"><input type="checkbox" data-consent-cat="statistics"> Statistics</label>
+        <label class="consent-cat"><input type="checkbox" data-consent-cat="marketing" disabled> Marketing (needs Statistics)</label>
+      </fieldset>
+      <div class="consent-actions">
+        <button type="button" class="btn" data-consent-decline>Reject all</button>
+        <button type="button" class="btn" data-consent-save>Save choice</button>
+        <button type="button" class="btn" data-consent-accept>Allow all</button>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="sr-only" role="status" id="status"></p>
+<script type="module" src="/site.js?v=0.8.0"></script>
+<script type="module" src="/consent.js"></script>
+<script type="module" src="/webmcp/site-tools.js?v=0.8.0"></script>
+</body>
+</html>

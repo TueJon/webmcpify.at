@@ -152,7 +152,7 @@ Run:
 
 ```sh
 node --test tests/analytics.test.mjs tests/consent.test.mjs
-python3 build-de.py
+node build.mjs
 ```
 
 Before production activation, verify in a real browser (network tab + Tag

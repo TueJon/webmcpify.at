@@ -14,9 +14,9 @@ that the workflow works, and install the skill in their coding agent.
 
 ## Product Purpose
 
-Explain and distribute webmcpify: an open-source agent skill that inventories an
-existing web app, asks the human to approve a typed tool manifest, integrates WebMCP
-through existing UI code paths, and verifies every tool in a real browser. Success is
+Explain and distribute webmcpify: an open-source agent skill that proposes WebMCP tools
+for an existing web app, builds the approved ones on the code the interface already uses, and
+calls each one in a real browser. Success is
 an informed install or source review—not a vague impression that WebMCP is promising.
 
 ## Brand Personality
@@ -34,11 +34,12 @@ visual polish that hides the actual install, manifest, diff, or verification evi
 
 ## Design Principles
 
-- Show the artifact: manifests, tool calls, diffs, and runnable proof beat promises.
-- Make trust inspectable: the human gate, server boundary, and mutation class stay visible.
+- Show the artifact: tool calls, diffs, and runnable proof beat promises.
+- Make trust inspectable: the approval, the server's role, and what a tool changes stay visible.
 - Teach through sequence: explain the pipeline in the order a real run follows.
 - Keep the first action concrete: install the skill or read the source, with no funnel detour.
-- Preserve experimental honesty: state the browser/spec status and update it with the source.
+- Preserve experimental honesty: state browser status and real use, with date and source,
+  also when the numbers are low.
 
 ## Accessibility & Inclusion
 

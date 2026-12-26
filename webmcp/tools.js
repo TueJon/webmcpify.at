@@ -1,110 +1,38 @@
-/**
- * Tool contracts for webmcpify.at — pure data, no side effects on import.
- * Split from the registration entry point so tests can compare these contracts
- * against the published .well-known/webmcp.json manifest.
- */
+/** The tools of webmcpify.at. facts.json is written by build.mjs from src/facts.mjs. */
+import facts from './facts.js';
 
-const INSTALL_ROUTES = {
-  npx: [
-    '$ npx skills add TueJon/webmcpify   # any agent: Claude Code, Codex, Cursor, opencode, …',
-    '$ claude',
-    '> /webmcpify',
-  ].join('\n'),
-  plugin: [
-    '# in Claude Code',
-    '> /plugin marketplace add TueJon/webmcpify',
-    '> /plugin install webmcpify@webmcpify',
-    '> /webmcpify',
-  ].join('\n'),
-  git: [
-    '$ git clone https://github.com/TueJon/webmcpify ~/.claude/skills/webmcpify',
-    '$ claude',
-    '> /webmcpify',
-  ].join('\n'),
-};
+const nothing = { type: 'object', properties: {}, additionalProperties: false };
 
-const PHASES = [
-  ['DETECT', 'records the stack, secure context, backend and CORS origins, auth model, and a required coverage target'],
-  ['INVENTORY', 'builds a route map for curated core coverage or a route-by-route interaction census for parity; zero code changes'],
-  ['GATE', 'the human approves or rejects every tool; server mutations need individual sign-off'],
-  ['INTEGRATE', 'registers approved tools via document.modelContext, feature-detected, using only code paths the UI already uses'],
-  ['VERIFY', 'runs approved tools in a dedicated Chrome test context: valid and invalid calls, UI state, independent mutation and unchanged-record checks'],
-  ['HEAL', 'classifies failures before repair, fixes implementation defects, and re-verifies affected tools'],
-  ['AUDIT', 'maps every diff hunk to an approved tool or recorded setup; the rest gets flagged'],
-];
-
-const currentLang = () => (document.documentElement.dataset.lang === 'de' ? 'de' : 'en');
-
-const faqEntries = () =>
-  [...document.querySelectorAll('.faq details')].map((d) => {
-    const lang = currentLang();
-    const q = d.querySelector(`summary [lang="${lang}"]`)?.textContent?.trim() ?? '';
-    const a = d.querySelector(`p [lang="${lang}"]`)?.textContent?.trim() ?? '';
-    return `Q: ${q}\nA: ${a}`;
-  });
-
-const TOOLS = [
+export const TOOLS = [
   {
     name: 'get_install_command',
-    description:
-      'Returns the terminal commands to install the webmcpify skill and start the pipeline, for a given install route. Read-only; does not change the page (use show_install_command for that).',
-    inputSchema: {
-      type: 'object',
-      properties: {
-        agent: {
-          type: 'string',
-          enum: ['npx', 'plugin', 'git'],
-          description:
-            'Install route: npx (skills CLI, works with any agent), plugin (Claude Code plugin marketplace), git (manual clone). Defaults to npx.',
+    naturalLanguageProperties: {
+      description: 'Returns the commands that install the webmcpify skill in a coding agent, and how to start it.',
+      inputSchema: {
+        type: 'object',
+        properties: {
+          route: {
+            type: 'string',
+            enum: Object.keys(facts.install),
+            description: 'npx works with every coding agent that loads skills. plugin is for Claude Code only.',
+          },
         },
+        required: ['route'],
+        additionalProperties: false,
       },
-      additionalProperties: false,
+      outputSchema: {},
+      annotations: { effectHint: 'none', outputTrustHint: 'trusted' },
     },
-    annotations: { readOnlyHint: true, consequentialHint: false },
-    execute: ({ agent } = {}) =>
-      `${INSTALL_ROUTES[agent] ?? INSTALL_ROUTES.npx}\n\nThe skill is MIT-licensed and self-contained: https://github.com/TueJon/webmcpify`,
+    execute: ({ route }) => ({ commands: facts.install[route], then: 'Open the web app’s repository in the coding agent and type /webmcpify.', source: facts.repo }),
   },
   {
-    name: 'get_pipeline_overview',
-    description:
-      'Returns the seven phases of the webmcpify pipeline (DETECT through AUDIT) with a one-line explanation each. Read-only.',
-    inputSchema: { type: 'object', properties: {}, additionalProperties: false },
-    annotations: { readOnlyHint: true, consequentialHint: false },
-    execute: () => PHASES.map(([n, d], i) => `${i + 1}. ${n} — ${d}`).join('\n'),
-  },
-  {
-    name: 'get_faq',
-    description:
-      'Returns the FAQ of webmcpify.at (what WebMCP is, code-safety guarantees, security model, supported agents) in the currently selected page language. Read-only.',
-    inputSchema: { type: 'object', properties: {}, additionalProperties: false },
-    annotations: { readOnlyHint: true, consequentialHint: false },
-    execute: () => faqEntries().join('\n\n'),
-  },
-  {
-    name: 'set_language',
-    description:
-      'Switches the page language between English and German. Client-side only: updates the visible copy and stores the preference in localStorage.',
-    inputSchema: {
-      type: 'object',
-      properties: {
-        language: { type: 'string', enum: ['en', 'de'], description: 'Target page language' },
-      },
-      required: ['language'],
-      additionalProperties: false,
+    name: 'get_webmcp_support',
+    naturalLanguageProperties: {
+      description: 'Returns which browsers and AI agents support WebMCP, with the date this was checked and a source for each.',
+      inputSchema: nothing,
+      outputSchema: {},
+      annotations: { effectHint: 'none', outputTrustHint: 'trusted' },
     },
-    annotations: { readOnlyHint: false, consequentialHint: false },
-    execute: ({ language }) => {
-      if (typeof setLang === 'function') setLang(language);
-      else {
-        document.documentElement.dataset.lang = language;
-        document.documentElement.lang = language;
-      }
-      // A tool call is an explicit request, so persisting is the §165(3) TKG
-      // exempt case — page setLang() itself deliberately no longer stores.
-      try { localStorage.setItem('wmcp-lang', language); } catch {}
-      return `Page language switched to ${language === 'de' ? 'German' : 'English'}.`;
-    },
+    execute: () => ({ checked: facts.checked, support: facts.support }),
   },
 ];
-
-export { TOOLS, INSTALL_ROUTES };
