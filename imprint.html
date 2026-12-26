@@ -120,27 +120,8 @@
 <div class="consent" id="consent" role="region" aria-label="Cookie consent" hidden>
   <div class="consent-inner">
     <p class="consent-text">
-      <span lang="en">With your consent we process usage data in two separate ways.
-      <b>Statistics</b>: Google Analytics 4 measures how this page is used (cookies
-      <code>_ga</code>, <code>_ga_*</code>). <b>Marketing</b>: usage signals are
-      additionally shared with our linked Google Ads account for conversion attribution
-      and audience measurement (cookie <code>_gcl_au</code> and related Ads signals).
-      Personalized advertising stays off in every case. TWB-Digital OG is the
-      controller; you can change or withdraw your choice at any time via "Cookie
-      settings" at the bottom of each page. Nothing is loaded and no cookies
-      are set for a category unless you enable it. Details in the
-      <a href="/privacy.html">privacy policy</a>.</span>
-      <span lang="de">Mit Ihrer Einwilligung verarbeiten wir Nutzungsdaten auf zwei
-      getrennten Wegen. <b>Statistik</b>: Google Analytics 4 misst die Nutzung dieser
-      Seite (Cookies <code>_ga</code>, <code>_ga_*</code>). <b>Marketing</b>:
-      Nutzungssignale werden zusätzlich mit unserem verknüpften Google-Ads-Konto zur
-      Conversion-Zuordnung und Zielgruppenmessung geteilt (Cookie <code>_gcl_au</code>
-      und verwandte Ads-Signale). Personalisierte Werbung bleibt in jedem Fall
-      deaktiviert. Verantwortlicher ist die TWB-Digital OG; Sie können Ihre Wahl
-      jederzeit über „Cookie-Einstellungen“ am Ende jeder Seite ändern oder widerrufen.
-      Ohne Aktivierung wird für die jeweilige Kategorie nichts geladen und
-      kein Cookie gesetzt. Details in der
-      <a href="/privacy.html">Datenschutzerklärung</a>.</span>
+      <span lang="en">May we measure how this site is used? <b>Statistics</b> uses Google Analytics 4 and its cookies. <b>Marketing</b> also shares usage signals with our Google Ads account. Without your consent nothing is loaded. You can change your choice at any time under “Cookie settings” at the bottom of every page. Controller: TWB-Digital OG. <a href="/privacy.html">Privacy policy</a></span>
+      <span lang="de">Dürfen wir messen, wie diese Seite genutzt wird? <b>Statistik</b> verwendet Google Analytics 4 und dessen Cookies. <b>Marketing</b> gibt zusätzlich Nutzungssignale an unser Google-Ads-Konto weiter. Ohne Einwilligung wird nichts geladen. Die Wahl lässt sich jederzeit unten auf jeder Seite unter „Cookie-Einstellungen“ ändern. Verantwortlich: TWB-Digital OG. <a href="/privacy.html?lang=de">Datenschutzerklärung</a></span>
     </p>
     <div class="consent-controls">
       <fieldset class="consent-cats">
@@ -151,12 +132,12 @@
         </label>
         <label class="consent-cat">
           <input type="checkbox" data-consent-cat="marketing" disabled>
-          <span lang="en">Marketing (requires Statistics)</span><span lang="de">Marketing (setzt Statistik voraus)</span>
+          <span lang="en">Marketing (needs Statistics)</span><span lang="de">Marketing (braucht Statistik)</span>
         </label>
       </fieldset>
       <div class="consent-actions">
         <button type="button" class="btn" data-consent-decline><span lang="en">Reject all</span><span lang="de">Alle ablehnen</span></button>
-        <button type="button" class="btn" data-consent-save><span lang="en">Save choices</span><span lang="de">Auswahl speichern</span></button>
+        <button type="button" class="btn" data-consent-save><span lang="en">Save choice</span><span lang="de">Auswahl speichern</span></button>
         <button type="button" class="btn" data-consent-accept><span lang="en">Allow all</span><span lang="de">Alle erlauben</span></button>
       </div>
     </div>
@@ -178,7 +159,8 @@
     b.addEventListener("click", () => { setLang(b.dataset.setLang); persistLang(b.dataset.setLang); }));
   let saved = null;
   try { saved = localStorage.getItem("wmcp-lang"); } catch {}
-  setLang(saved || (navigator.language?.startsWith("de") ? "de" : "en"));
+  const asked = new URLSearchParams(location.search).get("lang");
+  setLang(["en", "de"].includes(asked) ? asked : saved || (navigator.language?.startsWith("de") ? "de" : "en"));
 </script>
 <script type="module" src="/consent.js"></script>
 </body>
