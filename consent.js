@@ -163,6 +163,7 @@ export function initConsent(options = {}) {
       if (!analytics.reviseQueued?.(choice)) {
         win.gtag('set', 'ads_data_redaction', choice.marketing !== true);
         win.gtag('consent', 'update', consentStateFor(choice));
+        if (choice.statistics === true) analytics.limitLocation?.(choice);
       }
     } else if (choice.statistics === true) {
       install({ consent: { statistics: true, marketing: choice.marketing === true } });

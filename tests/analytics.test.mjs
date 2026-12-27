@@ -268,6 +268,19 @@ test('a consent change during tag download rewrites the queue instead of appendi
   assert.equal(analytics.reviseQueued({ statistics: true, marketing: true }), false);
 });
 
+test('after Marketing is withdrawn, later events lose the click ID', () => {
+  const { win, doc, browserHistory } = fakeEnvironment();
+  const loc = { href: 'https://webmcpify.at/?gclid=secret&utm_source=x', pathname: '/', search: '?gclid=secret&utm_source=x', hash: '' };
+  const analytics = installAnalytics({
+    win, doc, loc, browserHistory, measurementId: 'G-ABC1234567', consent: { statistics: true, marketing: true },
+  });
+  loc.href = 'https://webmcpify.at/';
+  analytics.limitLocation({ statistics: true, marketing: false });
+  assert.deepEqual([...win.dataLayer.at(-1)], ['config', 'G-ABC1234567', {
+    ...analyticsConfig('https://webmcpify.at/?utm_source=x'), send_page_view: false, update: true,
+  }]);
+});
+
 test('never installs without the Statistics grant, even with Marketing granted', () => {
   const { win, doc, loc, browserHistory, appended } = fakeEnvironment();
 

@@ -354,7 +354,7 @@ color/size/position nudging toward any option, per DSB D124.0507/24.)*
 
 | Key/Cookie | Type | Set by | Purpose | Personal data? | Duration | Consent required? | Category |
 |---|---|---|---|---|---|---|---|
-| `wmcp-lang` | localStorage | toggle click / WebMCP `set_language` | Language preference | No | Until site data cleared | No (§165(3) TKG) | Essential/Functional |
+| `wmcp-lang` | localStorage | toggle click on the imprint or privacy page | Language preference | No | Until site data cleared | No (§165(3) TKG) | Essential/Functional |
 | `wmcp-consent` | localStorage | `consent.js` | Stores `{v:1, analytics, ts}` — **becomes `{v:2, statistics, marketing, ts}` under P1.1** | No (no identifier) | Until site data cleared | No (consent-state storage is itself exempt, DSB FAQ) | Essential |
 | `_ga` | Cookie | gtag.js, post-consent only | GA4 client ID | Yes (pseudonymous) | 90 days (`cookie_expires` set explicitly) | **Yes** | Statistics |
 | `_ga_45GCGY7SQN` | Cookie | gtag.js, post-consent only | GA4 session state | Yes | 90 days | **Yes** | Statistics |
